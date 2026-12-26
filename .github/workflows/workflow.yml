@@ -13,8 +13,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: Gerber
         run: |
-          mkdir -p ./design/out/gerbers
-          kicad-cli pcb export gerbers -o ./design/out/gerbers ./design/PCB/Main/Main.kicad_pcb
+          mkdir -p ./hardware/out/gerbers
+          kicad-cli pcb export gerbers -o ./hardware/out/gerbers ./hardware/pcb/Main/Main.kicad_pcb
 
   DRC:
     runs-on: ubuntu-latest
@@ -26,5 +26,5 @@ jobs:
       - uses: actions/checkout@v6
       - name: DRC
         run: |
-              mkdir -p ./design/out/drc
-              kicad-cli pcb drc --exit-code-violations -o ./design/out/drc/drc.rpt ./design/PCB/Main/Main.kicad_pcb
+              mkdir -p ./hardware/out/drc
+              kicad-cli pcb drc --exit-code-violations -o ./hardware/out/drc/drc.rpt ./hardware/pcb/Main/Main.kicad_pcb

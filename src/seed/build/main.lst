@@ -1,0 +1,1652 @@
+ARM GAS  /tmp/cc2MFgmD.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 2
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"main.cpp"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "main.cpp"
+  19              		.section	.text._ZN5daisy9DaisySeedD2Ev,"axG",%progbits,_ZN5daisy9DaisySeedD5Ev,comdat
+  20              		.align	1
+  21              		.p2align 2,,3
+  22              		.weak	_ZN5daisy9DaisySeedD2Ev
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	_ZN5daisy9DaisySeedD2Ev:
+  28              	.LVL0:
+  29              	.LFB2926:
+  30              		.file 2 "/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h"
+   1:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** #pragma once
+   2:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** #ifndef DSY_SEED_H
+   3:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** #define DSY_SEED_H
+   4:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** 
+   5:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** #include "daisy.h"
+   6:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** 
+   7:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** //Uncomment this out if you're still using the rev2 hardware
+   8:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** //#define SEED_REV2
+   9:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** 
+  10:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** namespace daisy
+  11:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** {
+  12:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** /**
+  13:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h ****    @brief This is the higher-level interface for the Daisy board. \n
+  14:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h ****     All basic peripheral configuration/initialization is setup here. \n
+  15:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** 
+  16:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h ****    @ingroup boards
+  17:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** */
+  18:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** class DaisySeed
+  19:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h **** {
+  20:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h ****   public:
+  21:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h ****     DaisySeed() {}
+  22:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h ****     ~DaisySeed() {}
+  31              		.loc 2 22 5 view -0
+  32              		.cfi_startproc
+  33              		@ args = 0, pretend = 0, frame = 0
+  34              		@ frame_needed = 0, uses_anonymous_args = 0
+  35              		@ link register save eliminated.
+  36              	.LBB121:
+ARM GAS  /tmp/cc2MFgmD.s 			page 2
+
+
+  37              	.LBB122:
+  38              	.LBI122:
+  39              		.file 3 "/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h"
+   1:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h **** #pragma once
+   2:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h **** #ifndef DSY_CODEC_AK4556_H
+   3:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h **** #define DSY_CODEC_AK4556_H
+   4:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h **** 
+   5:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h **** #include "daisy_core.h"
+   6:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h **** #include "per/gpio.h"
+   7:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h **** 
+   8:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h **** namespace daisy
+   9:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h **** {
+  10:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h **** /** @brief Ak4556 Codec support 
+  11:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h ****  ** @author shensley
+  12:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h ****  ** @addtogroup codec
+  13:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h ****  ** 
+  14:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h ****  ** I don't see any real reason to have this be more than a function, but in case we want
+  15:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h ****  ** to add other functions down the road I wrapped the function in a class.
+  16:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h ****  ***/
+  17:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h **** class Ak4556
+  18:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h **** {
+  19:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h ****   public:
+  20:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h ****     Ak4556() {}
+  21:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h ****     ~Ak4556() {}
+  40              		.loc 3 21 5 view .LVU1
+  41              		.loc 3 21 5 is_stmt 0 view .LVU2
+  42              	.LBE122:
+  43              	.LBB123:
+  44              	.LBI123:
+  45              		.file 4 "/home/hubert/DaisyExamples/libDaisy/src/sys/system.h"
+   1:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** #ifndef DSY_SYSTEM_H
+   2:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** #define DSY_SYSTEM_H
+   3:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** 
+   4:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** #ifndef UNIT_TEST // for unit tests, a dummy implementation is provided below
+   5:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** 
+   6:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** #include <cstdint>
+   7:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** #include "per/tim.h"
+   8:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** 
+   9:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** namespace daisy
+  10:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** {
+  11:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** /** A handle for interacting with the Core System.
+  12:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****  ** This includes the Clock tree, MPU, global DMA initialization,
+  13:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****  ** cache handling, and any other necessary global initiailzation
+  14:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****  **
+  15:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****  ** @author shensley
+  16:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****  ** @ingroup system
+  17:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****  */
+  18:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** class System
+  19:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** {
+  20:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****   public:
+  21:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     /** Contains settings for initializing the System */
+  22:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     struct Config
+  23:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     {
+  24:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         /** Specifies the system clock frequency that feeds APB/AHB clocks, etc. */
+  25:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         enum class SysClkFreq
+  26:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         {
+  27:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             FREQ_400MHZ,
+ARM GAS  /tmp/cc2MFgmD.s 			page 3
+
+
+  28:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             FREQ_480MHZ,
+  29:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         };
+  30:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** 
+  31:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         /** Method to call on the struct to set to defaults
+  32:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****          ** CPU Freq set to 400MHz
+  33:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****          ** Cache Enabled
+  34:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****          ** */
+  35:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         void Defaults()
+  36:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         {
+  37:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             cpu_freq    = SysClkFreq::FREQ_400MHZ;
+  38:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             use_dcache  = true;
+  39:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             use_icache  = true;
+  40:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             skip_clocks = false;
+  41:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         }
+  42:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** 
+  43:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         /** Method to call on the struct to set to boost mode:
+  44:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****          ** CPU Freq set to 480MHz
+  45:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****          ** Cache Enabled
+  46:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****          ** */
+  47:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         void Boost()
+  48:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         {
+  49:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             cpu_freq    = SysClkFreq::FREQ_480MHZ;
+  50:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             use_dcache  = true;
+  51:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             use_icache  = true;
+  52:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             skip_clocks = false;
+  53:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         }
+  54:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** 
+  55:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         SysClkFreq cpu_freq;
+  56:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         bool       use_dcache;
+  57:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         bool       use_icache;
+  58:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         bool       skip_clocks;
+  59:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     };
+  60:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** 
+  61:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     /** Describes the different regions of memory available to the Daisy */
+  62:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     enum MemoryRegion
+  63:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     {
+  64:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         INTERNAL_FLASH = 0,
+  65:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         ITCMRAM,
+  66:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         DTCMRAM,
+  67:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         SRAM_D1,
+  68:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         SRAM_D2,
+  69:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         SRAM_D3,
+  70:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         SDRAM,
+  71:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         QSPI,
+  72:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         INVALID_ADDRESS,
+  73:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     };
+  74:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** 
+  75:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     /** Bootloader struct for controlling bootloading parameters */
+  76:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     struct BootInfo
+  77:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     {
+  78:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         enum class Type : uint32_t
+  79:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         {
+  80:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             INVALID      = 0x00000000,
+  81:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             JUMP         = 0xDEADBEEF,
+  82:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             SKIP_TIMEOUT = 0x5AFEB007,
+  83:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             INF_TIMEOUT  = 0xB0074EFA,
+  84:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         } status;
+ARM GAS  /tmp/cc2MFgmD.s 			page 4
+
+
+  85:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         uint32_t data;
+  86:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         enum class Version : uint32_t
+  87:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         {
+  88:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             LT_v6_0 = 0, // Less than v6.0
+  89:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             NONE,        // No bootloader present
+  90:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             v6_0,        // v6.0
+  91:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             v6_1,        // v6.1 or greater
+  92:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****             LAST
+  93:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****         } version;
+  94:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     };
+  95:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h **** 
+  96:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     System() {}
+  97:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     ~System() {}
+  46              		.loc 4 97 5 is_stmt 1 view .LVU3
+  47              		.loc 4 97 5 is_stmt 0 view .LVU4
+  48              	.LBE123:
+  49              	.LBB124:
+  50              	.LBI124:
+  51              		.file 5 "/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h"
+   1:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** #pragma once
+   2:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** #ifndef DSY_HID_USB_H
+   3:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** #define DSY_HID_USB_H
+   4:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** #include <stdint.h>
+   5:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** #include <stdlib.h>
+   6:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** 
+   7:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** namespace daisy
+   8:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** /** @addtogroup human_interface
+   9:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     @{
+  10:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** */
+  11:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** 
+  12:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** {
+  13:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** /** 
+  14:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     @brief Interface for initializing and using the USB Peripherals on the daisy
+  15:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     @author Stephen Hensley
+  16:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     @date December 2019
+  17:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** */
+  18:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** class UsbHandle
+  19:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** {
+  20:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****   public:
+  21:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     /** Return values for USBHandle Functions */
+  22:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     enum class Result
+  23:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     {
+  24:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****         OK,
+  25:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****         ERR,
+  26:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     };
+  27:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** 
+  28:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     /** Specified which of the two USB Peripherals to initialize. */
+  29:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     enum UsbPeriph
+  30:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     {
+  31:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****         FS_INTERNAL, /**< Internal pin */
+  32:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****         FS_EXTERNAL, /**< FS External D+ pin is Pin 38 (GPIO32). FS External D- pin is Pin 37 (GPIO
+  33:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****         FS_BOTH,     /**< Both */
+  34:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     };
+  35:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** 
+  36:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** 
+  37:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     /** Function called upon reception of a buffer */
+  38:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     typedef void (*ReceiveCallback)(uint8_t* buff, uint32_t* len);
+ARM GAS  /tmp/cc2MFgmD.s 			page 5
+
+
+  39:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** 
+  40:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     UsbHandle() {}
+  41:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** 
+  42:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h ****     ~UsbHandle() {}
+  52              		.loc 5 42 5 is_stmt 1 view .LVU5
+  53              		.loc 5 42 5 is_stmt 0 view .LVU6
+  54              	.LBE124:
+  55              	.LBB125:
+  56              	.LBI125:
+  57              		.file 6 "/home/hubert/DaisyExamples/libDaisy/src/per/adc.h"
+   1:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** #pragma once
+   2:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** #ifndef DSY_ADC_H
+   3:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** #define DSY_ADC_H /**< Macro */
+   4:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** #include <stdint.h>
+   5:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** #include <stdlib.h>
+   6:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** #include "daisy_core.h"
+   7:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** #include "per/gpio.h"
+   8:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** 
+   9:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** #define DSY_ADC_MAX_CHANNELS 16 /**< Maximum number of ADC channels */
+  10:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** 
+  11:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** namespace daisy
+  12:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** {
+  13:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** /** @addtogroup per_analog
+  14:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     @{
+  15:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** */
+  16:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** 
+  17:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** /* While there may not be many configuration options here,
+  18:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** using a struct like this allows us to add more configuration
+  19:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** later without breaking existing functionality.
+  20:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** */
+  21:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** 
+  22:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** /** @brief   Configuration Structure for an ADC Channel 
+  23:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****  *  @details This can be used to configure a a single input, 
+  24:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****  *           or a multiplexed input, allowing up to 8 inputs on 
+  25:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****  *           one channel.
+  26:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****  *  @note    Sharing data lines to multiple muxes _is_ possible, but
+  27:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****  *           each channel sharing data lines must be set to the maximum
+  28:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****  *           number of channels, even if some multiplexers have fewer
+  29:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****  *           inputs connected.
+  30:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** */
+  31:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** struct AdcChannelConfig
+  32:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** {
+  33:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     /** Which pin to use for multiplexing */
+  34:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     enum MuxPin
+  35:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     {
+  36:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         MUX_SEL_0,    /**< & */
+  37:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         MUX_SEL_1,    /**< & */
+  38:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         MUX_SEL_2,    /**< & */
+  39:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         MUX_SEL_LAST, /**< & */
+  40:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     };
+  41:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** 
+  42:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     /** \brief per channel conversion speed added to fixed time based on bitdepth, etc. */
+  43:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     enum ConversionSpeed
+  44:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     {
+  45:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         SPEED_1CYCLES_5,
+  46:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         SPEED_2CYCLES_5,
+  47:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         SPEED_8CYCLES_5,
+ARM GAS  /tmp/cc2MFgmD.s 			page 6
+
+
+  48:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         SPEED_16CYCLES_5,
+  49:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         SPEED_32CYCLES_5,
+  50:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         SPEED_64CYCLES_5,
+  51:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         SPEED_387CYCLES_5,
+  52:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         SPEED_810CYCLES_5,
+  53:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     };
+  54:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** 
+  55:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     /** Initializes a single ADC pin as an ADC. 
+  56:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     \param pin Pin to init.
+  57:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     \param speed conversion speed for this pin defaults to 8.5 cycles
+  58:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****      */
+  59:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     void InitSingle(Pin pin, ConversionSpeed speed = SPEED_8CYCLES_5);
+  60:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** 
+  61:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     /** 
+  62:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     Initializes a single ADC pin as a Multiplexed ADC.
+  63:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     Requires a CD405X Multiplexer connected to the pin.
+  64:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     You only need to supply the mux pins that are required,
+  65:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     e.g. a 4052 mux would only require mux_0 and mux_1.
+  66:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     Internal Callbacks handle the pin addressing.
+  67:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     \param adc_pin &
+  68:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     \param mux_channels must be 1-8
+  69:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     \param mux_0 First mux pin
+  70:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     \param mux_1 Second mux pin
+  71:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     \param mux_2 Third mux pin
+  72:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     \param speed conversion speed for this pin defaults to 8.5 cycles
+  73:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     */
+  74:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     void InitMux(Pin             adc_pin,
+  75:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****                  size_t          mux_channels,
+  76:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****                  Pin             mux_0,
+  77:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****                  Pin             mux_1 = Pin(PORTX, 0),
+  78:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****                  Pin             mux_2 = Pin(PORTX, 0),
+  79:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****                  ConversionSpeed speed = SPEED_8CYCLES_5);
+  80:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** 
+  81:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     GPIO            pin_;                   /**< & */
+  82:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     GPIO            mux_pin_[MUX_SEL_LAST]; /**< & */
+  83:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     uint8_t         mux_channels_;          /**< & */
+  84:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     ConversionSpeed speed_;
+  85:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** };
+  86:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** 
+  87:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** /**
+  88:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****    @brief Handler for analog to digital conversion
+  89:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** */
+  90:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** class AdcHandle
+  91:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** {
+  92:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****   public:
+  93:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     /** Supported oversampling amounts */
+  94:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     enum OverSampling
+  95:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     {
+  96:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         OVS_NONE, /**< & */
+  97:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         OVS_4,    /**< & */
+  98:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         OVS_8,    /**< & */
+  99:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         OVS_16,   /**< & */
+ 100:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         OVS_32,   /**< & */
+ 101:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         OVS_64,   /**< & */
+ 102:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         OVS_128,  /**< & */
+ 103:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         OVS_256,  /**< & */
+ 104:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         OVS_512,  /**< & */
+ARM GAS  /tmp/cc2MFgmD.s 			page 7
+
+
+ 105:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         OVS_1024, /**< & */
+ 106:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****         OVS_LAST, /**< & */
+ 107:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     };
+ 108:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h **** 
+ 109:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     AdcHandle() {}
+ 110:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     ~AdcHandle() {}
+  58              		.loc 6 110 5 is_stmt 1 view .LVU7
+  59              		.loc 6 110 5 is_stmt 0 view .LVU8
+  60              	.LBE125:
+  61              	.LBB126:
+  62              	.LBI126:
+  63              		.file 7 "/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h"
+   1:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** #ifndef DSY_AUDIO_H
+   2:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** #define DSY_AUDIO_H /**< & */
+   3:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** 
+   4:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** #include "per/sai.h"
+   5:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** 
+   6:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** namespace daisy
+   7:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** {
+   8:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** /** @brief Audio Engine Handle
+   9:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****  *  @ingroup audio 
+  10:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****  *  @details This class allows for higher level access to an audio engine.
+  11:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****  *           If you're using a SOM like the DaisySeed or DaisyPatchSM (or any 
+  12:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****  *            board that includes one of those objects) then the intialization
+  13:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****  *            is already taken  care of.
+  14:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****  *           If you're setting up your own custom hardware, or need to make changes
+  15:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****  *           you will have to take the following steps:
+  16:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****  *             1. Create and Initialize an SaiHandle or two depending on your requirements
+  17:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****  *             2. Initialize the Audio Handle with the desired settings and the Initialized SaiHand
+  18:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****  *             3. If the connected codec requires special configuration or initialization, do so
+  19:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****  *             4. Write a callback method using either the AudioCallback or the InterleavingAudioCa
+  20:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****  *             5. Start the Audio using one of the StartAudio function
+  21:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****  */
+  22:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** class AudioHandle
+  23:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** {
+  24:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****   public:
+  25:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     /** Manually configurable details about the Audio Engine */
+  26:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     /** TODO: Figure out how to get samplerate in here. */
+  27:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     struct Config
+  28:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     {
+  29:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****         /** number of samples to process per callback */
+  30:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****         size_t blocksize = 48;
+  31:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** 
+  32:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****         /**< Sample rate of audio */
+  33:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****         SaiHandle::Config::SampleRate samplerate
+  34:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****             = SaiHandle::Config::SampleRate::SAI_48KHZ;
+  35:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** 
+  36:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****         /** factor for adjustment before and after callback for hardware that may have extra headro
+  37:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****         float postgain = 1.f;
+  38:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** 
+  39:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****         /** factor for additional one-sided compensation to audio path for hardware that may
+  40:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****          *  have unequal input/output ranges
+  41:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****          */
+  42:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****         float output_compensation = 1.f;
+  43:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     };
+  44:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** 
+  45:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     enum class Result
+ARM GAS  /tmp/cc2MFgmD.s 			page 8
+
+
+  46:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     {
+  47:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****         OK,
+  48:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****         ERR,
+  49:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     };
+  50:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** 
+  51:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     /** Non-Interleaving input buffer
+  52:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****      * Buffer arranged by float[chn][sample] 
+  53:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****      * const so that the user can't modify the input
+  54:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****      */
+  55:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     typedef const float* const* InputBuffer;
+  56:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** 
+  57:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     /** Non-Interleaving output buffer
+  58:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****      * Arranged by float[chn][sample] 
+  59:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****      */
+  60:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     typedef float** OutputBuffer;
+  61:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** 
+  62:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     /** Type for a Non-Interleaving audio callback 
+  63:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****      * Non-Interleaving audio callbacks in daisy will be of this type
+  64:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****      */
+  65:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     typedef void (*AudioCallback)(InputBuffer  in,
+  66:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****                                   OutputBuffer out,
+  67:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****                                   size_t       size);
+  68:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** 
+  69:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     /** Interleaving Input buffer
+  70:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****      ** audio is prepared as { L0, R0, L1, R1, . . . LN, RN }]
+  71:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****      ** this is const, as the user shouldn't modify it
+  72:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     */
+  73:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     typedef const float* InterleavingInputBuffer;
+  74:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** 
+  75:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     /** Interleaving Output buffer 
+  76:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****      ** audio is prepared as { L0, R0, L1, R1, . . . LN, RN }
+  77:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     */
+  78:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     typedef float* InterleavingOutputBuffer;
+  79:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** 
+  80:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     /** Interleaving Audio Callback 
+  81:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****      * Interleaving audio callbacks in daisy must be of this type
+  82:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****      */
+  83:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     typedef void (*InterleavingAudioCallback)(InterleavingInputBuffer  in,
+  84:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****                                               InterleavingOutputBuffer out,
+  85:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****                                               size_t                   size);
+  86:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h **** 
+  87:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     AudioHandle() : pimpl_(nullptr) {}
+  88:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     ~AudioHandle() {}
+  64              		.loc 7 88 5 is_stmt 1 view .LVU9
+  65              		.loc 7 88 5 is_stmt 0 view .LVU10
+  66              	.LBE126:
+  67              	.LBE121:
+  68              		.loc 2 22 19 view .LVU11
+  69 0000 7047     		bx	lr
+  70              		.cfi_endproc
+  71              	.LFE2926:
+  73              		.weak	_ZN5daisy9DaisySeedD1Ev
+  74              		.thumb_set _ZN5daisy9DaisySeedD1Ev,_ZN5daisy9DaisySeedD2Ev
+  75 0002 00BF     		.section	.text.startup.main,"ax",%progbits
+  76              		.align	1
+  77              		.p2align 2,,3
+  78              		.global	main
+ARM GAS  /tmp/cc2MFgmD.s 			page 9
+
+
+  79              		.syntax unified
+  80              		.thumb
+  81              		.thumb_func
+  83              	main:
+  84              	.LFB2931:
+   1:main.cpp      **** #include "daisy_seed.h"
+   2:main.cpp      **** 
+   3:main.cpp      **** // Use the daisy namespace to prevent having to type
+   4:main.cpp      **** // daisy:: before all libdaisy functions
+   5:main.cpp      **** using namespace daisy;
+   6:main.cpp      **** 
+   7:main.cpp      **** // Declare a DaisySeed object called hardware
+   8:main.cpp      **** DaisySeed hardware;
+   9:main.cpp      **** 
+  10:main.cpp      **** int main(void)
+  11:main.cpp      **** {
+  85              		.loc 1 11 1 is_stmt 1 view -0
+  86              		.cfi_startproc
+  87              		@ args = 0, pretend = 0, frame = 0
+  88              		@ frame_needed = 0, uses_anonymous_args = 0
+  12:main.cpp      ****     // Declare a variable to store the state we want to set for the LED.
+  13:main.cpp      ****     bool led_state;
+  89              		.loc 1 13 5 view .LVU13
+  14:main.cpp      ****     led_state = true;
+  90              		.loc 1 14 5 view .LVU14
+  91              	.LVL1:
+  15:main.cpp      **** 
+  16:main.cpp      ****     // Configure and Initialize the Daisy Seed
+  17:main.cpp      ****     // These are separate to allow reconfiguration of any of the internal
+  18:main.cpp      ****     // components before initialization.
+  19:main.cpp      ****     hardware.Configure();
+  92              		.loc 1 19 5 view .LVU15
+  11:main.cpp      ****     // Declare a variable to store the state we want to set for the LED.
+  93              		.loc 1 11 1 is_stmt 0 view .LVU16
+  94 0000 10B5     		push	{r4, lr}
+  95              		.cfi_def_cfa_offset 8
+  96              		.cfi_offset 4, -8
+  97              		.cfi_offset 14, -4
+  98              		.loc 1 19 23 view .LVU17
+  99 0002 0948     		ldr	r0, .L6
+  14:main.cpp      ****     led_state = true;
+ 100              		.loc 1 14 15 view .LVU18
+ 101 0004 0124     		movs	r4, #1
+ 102              		.loc 1 19 23 view .LVU19
+ 103 0006 FFF7FEFF 		bl	_ZN5daisy9DaisySeed9ConfigureEv
+ 104              	.LVL2:
+  20:main.cpp      ****     hardware.Init();
+ 105              		.loc 1 20 5 is_stmt 1 view .LVU20
+ 106              		.loc 1 20 18 is_stmt 0 view .LVU21
+ 107 000a 0021     		movs	r1, #0
+ 108 000c 0648     		ldr	r0, .L6
+ 109 000e FFF7FEFF 		bl	_ZN5daisy9DaisySeed4InitEb
+ 110              	.LVL3:
+ 111              	.L4:
+  21:main.cpp      **** 
+  22:main.cpp      ****     // Loop forever
+  23:main.cpp      ****     for(;;)
+ARM GAS  /tmp/cc2MFgmD.s 			page 10
+
+
+ 112              		.loc 1 23 5 is_stmt 1 view .LVU22
+  24:main.cpp      ****     {
+  25:main.cpp      ****         // Set the onboard LED
+  26:main.cpp      ****         hardware.SetLed(led_state);
+ 113              		.loc 1 26 9 view .LVU23
+ 114              		.loc 1 26 24 is_stmt 0 view .LVU24
+ 115 0012 2146     		mov	r1, r4
+ 116 0014 0448     		ldr	r0, .L6
+ 117 0016 FFF7FEFF 		bl	_ZN5daisy9DaisySeed6SetLedEb
+ 118              	.LVL4:
+  27:main.cpp      **** 
+  28:main.cpp      ****         // Toggle the LED state for the next time around.
+  29:main.cpp      ****         led_state = !led_state;
+ 119              		.loc 1 29 9 is_stmt 1 view .LVU25
+  30:main.cpp      **** 
+  31:main.cpp      ****         // Wait 500ms
+  32:main.cpp      ****         System::Delay(500);
+ 120              		.loc 1 32 22 is_stmt 0 view .LVU26
+ 121 001a 4FF4FA70 		mov	r0, #500
+  29:main.cpp      **** 
+ 122              		.loc 1 29 19 view .LVU27
+ 123 001e 84F00104 		eor	r4, r4, #1
+ 124              	.LVL5:
+ 125              		.loc 1 32 9 is_stmt 1 view .LVU28
+ 126              		.loc 1 32 22 is_stmt 0 view .LVU29
+ 127 0022 FFF7FEFF 		bl	_ZN5daisy6System5DelayEm
+ 128              	.LVL6:
+  23:main.cpp      ****     {
+ 129              		.loc 1 23 5 is_stmt 1 discriminator 1 view .LVU30
+ 130 0026 F4E7     		b	.L4
+ 131              	.L7:
+ 132              		.align	2
+ 133              	.L6:
+ 134 0028 00000000 		.word	hardware
+ 135              		.cfi_endproc
+ 136              	.LFE2931:
+ 138              		.section	.text.startup._GLOBAL__sub_I_hardware,"ax",%progbits
+ 139              		.align	1
+ 140              		.p2align 2,,3
+ 141              		.syntax unified
+ 142              		.thumb
+ 143              		.thumb_func
+ 145              	_GLOBAL__sub_I_hardware:
+ 146              	.LFB2956:
+  33:main.cpp      ****     }
+  34:main.cpp      **** }...
+ 147              		.loc 1 34 1 view -0
+ 148              		.cfi_startproc
+ 149              		@ args = 0, pretend = 0, frame = 0
+ 150              		@ frame_needed = 0, uses_anonymous_args = 0
+ 151              		@ link register save eliminated.
+ 152              	.LBB172:
+ 153              	.LBI172:
+ 154              		.loc 1 34 1 view .LVU32
+ 155              	.LVL7:
+ 156              	.LBB173:
+ 157              	.LBB174:
+ARM GAS  /tmp/cc2MFgmD.s 			page 11
+
+
+ 158              	.LBI174:
+  21:/home/hubert/DaisyExamples/libDaisy/src/daisy_seed.h ****     ~DaisySeed() {}
+ 159              		.loc 2 21 5 view .LVU33
+ 160              	.LBB175:
+ 161              	.LBI175:
+ 162              		.file 8 "/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h"
+   1:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** #ifndef DSY_QSPI
+   2:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** #define DSY_QSPI /**< Macro */
+   3:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+   4:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** #ifndef UNIT_TEST // for unit tests, a dummy implementation
+   5:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+   6:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** #include <cstdint>
+   7:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** #include "daisy_core.h"
+   8:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** #include "util/hal_map.h"
+   9:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+  10:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** #define DSY_QSPI_TEXT       \
+  11:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     __attribute__((section( \
+  12:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         ".qspiflash_text"))) /**< used for reading memory in memory_mapped mode. */
+  13:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** #define DSY_QSPI_DATA       \
+  14:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     __attribute__((section( \
+  15:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         ".qspiflash_data"))) /**< used for reading memory in memory_mapped mode. */
+  16:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** #define DSY_QSPI_BSS        \
+  17:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     __attribute__((section( \
+  18:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         ".qspiflash_bss"))) /**< used for reading memory in memory_mapped mode. */
+  19:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+  20:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** namespace daisy
+  21:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** {
+  22:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** /** @addtogroup serial
+  23:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** @{
+  24:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** */
+  25:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+  26:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** /**
+  27:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****  Driver for QSPI peripheral to interface with external flash memory. \n
+  28:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     Currently supported QSPI Devices: \n
+  29:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     * IS25LP080D
+  30:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** */
+  31:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** class QSPIHandle
+  32:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** {
+  33:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****   public:
+  34:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     enum Result
+  35:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     {
+  36:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         OK = 0,
+  37:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         ERR
+  38:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     };
+  39:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+  40:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     /** Indicates the current status of the module.
+  41:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****          *  Warnings are indicated by a leading W.
+  42:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****          *  Errors are indicated by a leading E and cause an immediate exit.
+  43:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****          *
+  44:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****          *  \param GOOD - No errors have been reported.
+  45:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****          *  \param E_HAL_ERROR - HAL code did not return HAL_OK.
+  46:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****          *  \param E_SWITCHING_MODES - An error was encountered while switching QSPI peripheral mod
+  47:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****          *  \param E_INVALID_MODE - QSPI should not be written to while the program is executing fr
+  48:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****          */
+  49:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     enum Status
+  50:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     {
+  51:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         GOOD = 0,
+ARM GAS  /tmp/cc2MFgmD.s 			page 12
+
+
+  52:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         E_HAL_ERROR,
+  53:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         E_SWITCHING_MODES,
+  54:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         E_INVALID_MODE,
+  55:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     };
+  56:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+  57:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     /** Configuration structure for interfacing with QSPI Driver */
+  58:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     struct Config
+  59:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     {
+  60:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         /** Flash Devices supported. (Both of these are more-or-less the same, just different sizes
+  61:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         enum Device
+  62:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         {
+  63:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****             IS25LP080D,  /**< & */
+  64:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****             IS25LP064A,  /**< & */
+  65:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****             DEVICE_LAST, /**< & */
+  66:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         };
+  67:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+  68:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         /**
+  69:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         Modes of operation.
+  70:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         Memory Mapped mode: QSPI configured so that the QSPI can be
+  71:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         read from starting address 0x90000000. Writing is not
+  72:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         possible in this mode. \n
+  73:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         Indirect Polling mode: Device driver enabled.
+  74:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         */
+  75:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         enum Mode
+  76:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         {
+  77:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****             MEMORY_MAPPED,    /**< & */
+  78:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****             INDIRECT_POLLING, /**< & */
+  79:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****             MODE_LAST,
+  80:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         };
+  81:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+  82:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         //SCK,  CE# (active low)
+  83:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         struct
+  84:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         {
+  85:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****             Pin io0; /**< & */
+  86:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****             Pin io1; /**< & */
+  87:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****             Pin io2; /**< & */
+  88:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****             Pin io3; /**< & */
+  89:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****             Pin clk; /**< & */
+  90:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****             Pin ncs; /**< & */
+  91:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         } pin_config;
+  92:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+  93:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         Device device;
+  94:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         Mode   mode;
+  95:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     };
+  96:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+  97:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     /**
+  98:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         Initializes QSPI peripheral, and Resets, and prepares memory for access.
+  99:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \param config should be populated with the mode, device and pin_config before calling this 
+ 100:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \return Result::OK or Result::ERR
+ 101:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         */
+ 102:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     Result Init(const Config& config);
+ 103:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+ 104:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     /** Returns the current config. */
+ 105:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     const Config& GetConfig() const;
+ 106:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+ 107:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     // Couldn't this just be called before anything else in init? That
+ 108:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     // would make manually calling it unnecessary.
+ARM GAS  /tmp/cc2MFgmD.s 			page 13
+
+
+ 109:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     /**
+ 110:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         Deinitializes the peripheral
+ 111:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         This should be called before reinitializing QSPI in a different mode.
+ 112:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \return Result::OK or Result::ERR
+ 113:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         */
+ 114:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     Result DeInit();
+ 115:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+ 116:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     /**
+ 117:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         Writes a single page to to the specified address on the QSPI chip.
+ 118:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         For IS25LP*, page size is 256 bytes.
+ 119:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \param address Address to write to
+ 120:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \param size Buffer size
+ 121:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \param buffer Buffer to write
+ 122:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \return Result::OK or Result::ERR
+ 123:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         */
+ 124:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     Result WritePage(uint32_t address, uint32_t size, uint8_t* buffer);
+ 125:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+ 126:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     /**
+ 127:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         Writes data in buffer to to the QSPI. Starting at address to address+size
+ 128:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \param address Address to write to
+ 129:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \param size Buffer size
+ 130:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \param buffer Buffer to write
+ 131:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \return Result::OK or Result::ERR
+ 132:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         */
+ 133:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     Result Write(uint32_t address, uint32_t size, uint8_t* buffer);
+ 134:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+ 135:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     /**
+ 136:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         Erases the area specified on the chip.
+ 137:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         Erasures will happen by 4K, 32K or 64K increments.
+ 138:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         Smallest erase possible is 4kB at a time. (on IS25LP*)
+ 139:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \param start_addr Address to begin erasing from
+ 140:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \param end_addr  Address to stop erasing at
+ 141:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \return Result::OK or Result::ERR
+ 142:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         */
+ 143:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     Result Erase(uint32_t start_addr, uint32_t end_addr);
+ 144:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+ 145:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     /**
+ 146:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****          Erases a single sector of the chip.
+ 147:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         TODO: Document the size of this function.
+ 148:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \param address Address of sector to erase
+ 149:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         \return Result::OK or Result::ERR
+ 150:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****         */
+ 151:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     Result EraseSector(uint32_t address);
+ 152:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+ 153:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     /** Returns the current class status. Useful for debugging.
+ 154:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****      *  \returns Status
+ 155:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****      */
+ 156:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     Status GetStatus();
+ 157:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+ 158:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     /** Returns a pointer to the actual memory used
+ 159:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****      *  The memory at this address is read-only
+ 160:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****      *  to write to it use the Write function.
+ 161:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****      *
+ 162:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****      *  \param offset returns the pointer starting this
+ 163:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****      *                many bytes into the memory
+ 164:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     */
+ 165:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     void* GetData(uint32_t offset = 0);
+ARM GAS  /tmp/cc2MFgmD.s 			page 14
+
+
+ 166:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h **** 
+ 167:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     QSPIHandle() : pimpl_(nullptr) {}
+ 163              		.loc 8 167 5 view .LVU34
+ 164              	.LBB176:
+ 165              		.loc 8 167 20 is_stmt 0 view .LVU35
+ 166 0000 0D4B     		ldr	r3, .L9
+ 167 0002 0022     		movs	r2, #0
+ 168              	.LBE176:
+ 169              	.LBE175:
+ 170              	.LBB178:
+ 171              	.LBB179:
+ 172              	.LBB180:
+ 173              	.LBB181:
+ 174              	.LBB182:
+ 175              		.file 9 "/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h"
+   1:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #pragma once
+   2:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #ifndef DSY_CORE_HW_H
+   3:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define DSY_CORE_HW_H /**< & */
+   4:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #include <stdint.h>
+   5:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #include <stdlib.h>
+   6:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+   7:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #if defined(_MSC_VER)
+   8:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define FORCE_INLINE __forceinline /**< & */
+   9:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #elif defined(__clang__)
+  10:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define FORCE_INLINE inline __attribute__((always_inline)) /**< & */
+  11:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #pragma clang diagnostic ignored "-Wduplicate-decl-specifier"
+  12:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #elif defined(__GNUC__)
+  13:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define FORCE_INLINE inline __attribute__((always_inline)) /**< & */
+  14:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #else
+  15:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #error unknown compiler
+  16:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #endif
+  17:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+  18:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /** @addtogroup utility
+  19:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     @{
+  20:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** */
+  21:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+  22:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /** Macro for area of memory that is configured as cacheless
+  23:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** This should be used primarily for DMA buffers, and the like.
+  24:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** */
+  25:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define DMA_BUFFER_MEM_SECTION __attribute__((section(".sram1_bss")))
+  26:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /** 
+  27:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** THE DTCM RAM section is also non-cached. However, is not suitable 
+  28:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** for DMA transfers. Performance is on par with internal SRAM w/ 
+  29:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** cache enabled.
+  30:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** */
+  31:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define DTCM_MEM_SECTION __attribute__((section(".dtcmram_bss")))
+  32:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+  33:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define FBIPMAX 0.999985f             /**< close to 1.0f-LSB at 16 bit */
+  34:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define FBIPMIN (-FBIPMAX)            /**< - (1 - LSB) */
+  35:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define U82F_SCALE 0.0078740f         /**< 1 / 127 */
+  36:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define F2U8_SCALE 127.0f             /**< 128 - 1 */
+  37:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define S82F_SCALE 0.0078125f         /**< 1 / (2**7) */
+  38:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define F2S8_SCALE 127.0f             /**< (2 ** 7) - 1 */
+  39:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define S162F_SCALE 3.0517578125e-05f /**< 1 / (2** 15) */
+  40:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define F2S16_SCALE 32767.0f          /**< (2 ** 15) - 1 */
+  41:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define F2S24_SCALE 8388608.0f        /**< 2 ** 23 */
+  42:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define S242F_SCALE 1.192092896e-07f  /**< 1 / (2 ** 23) */
+ARM GAS  /tmp/cc2MFgmD.s 			page 15
+
+
+  43:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define S24SIGN 0x800000              /**< 2 ** 23 */
+  44:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define S322F_SCALE 4.6566129e-10f    /**< 1 / (2** 31) */
+  45:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define F2S32_SCALE 2147483647.f      /**< (2 ** 31) - 1 */
+  46:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+  47:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+  48:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /** shorthand macro for simplifying the reading of the left 
+  49:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****  *  channel of a non-interleaved output buffer named out */
+  50:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define OUT_L out[0]
+  51:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+  52:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /** shorthand macro for simplifying the reading of the right 
+  53:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****  *  channel of a non-interleaved output buffer named out */
+  54:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define OUT_R out[1]
+  55:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+  56:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /** shorthand macro for simplifying the reading of the left 
+  57:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****  *  channel of a non-interleaved input buffer named in */
+  58:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define IN_L in[0]
+  59:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+  60:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /** shorthand macro for simplifying the reading of the right 
+  61:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****  *  channel of a non-interleaved input buffer named in */
+  62:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #define IN_R in[1]
+  63:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+  64:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /** 
+  65:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     Computes cube.
+  66:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     \param x Number to be cubed
+  67:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     \return x ^ 3
+  68:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** */
+  69:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** FORCE_INLINE float cube(float x)
+  70:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+  71:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     return (x * x) * x;
+  72:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** }
+  73:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+  74:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /** 
+  75:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     Converts unsigned 8-bit to float
+  76:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     \param x Number to be scaled.
+  77:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     \return Scaled number.
+  78:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** */
+  79:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** FORCE_INLINE float u82f(uint8_t x)
+  80:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+  81:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     return ((float)x - 127.f) * U82F_SCALE;
+  82:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** }
+  83:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+  84:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /**
+  85:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     Converts float to unsigned 8-bit
+  86:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** */
+  87:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** FORCE_INLINE uint8_t f2u8(float x)
+  88:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+  89:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     x = x <= FBIPMIN ? FBIPMIN : x;
+  90:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     x = x >= FBIPMAX ? FBIPMAX : x;
+  91:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     return (uint8_t)((x * F2U8_SCALE) + F2U8_SCALE);
+  92:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** }
+  93:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+  94:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+  95:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /** 
+  96:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     Converts Signed 8-bit to float
+  97:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     \param x Number to be scaled.
+  98:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     \return Scaled number.
+  99:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** */
+ARM GAS  /tmp/cc2MFgmD.s 			page 16
+
+
+ 100:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** FORCE_INLINE float s82f(int8_t x)
+ 101:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+ 102:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     return (float)x * S82F_SCALE;
+ 103:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** }
+ 104:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+ 105:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /**
+ 106:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     Converts float to Signed 8-bit
+ 107:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** */
+ 108:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** FORCE_INLINE int8_t f2s8(float x)
+ 109:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+ 110:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     x = x <= FBIPMIN ? FBIPMIN : x;
+ 111:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     x = x >= FBIPMAX ? FBIPMAX : x;
+ 112:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     return (int32_t)(x * F2S8_SCALE);
+ 113:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** }
+ 114:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+ 115:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /** 
+ 116:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     Converts Signed 16-bit to float
+ 117:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     \param x Number to be scaled.
+ 118:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     \return Scaled number.
+ 119:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** */
+ 120:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** FORCE_INLINE float s162f(int16_t x)
+ 121:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+ 122:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     return (float)x * S162F_SCALE;
+ 123:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** }
+ 124:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+ 125:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /**
+ 126:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     Converts float to Signed 16-bit
+ 127:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** */
+ 128:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** FORCE_INLINE int16_t f2s16(float x)
+ 129:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+ 130:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     x = x <= FBIPMIN ? FBIPMIN : x;
+ 131:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     x = x >= FBIPMAX ? FBIPMAX : x;
+ 132:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     return (int32_t)(x * F2S16_SCALE);
+ 133:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** }
+ 134:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+ 135:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /**
+ 136:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     Converts Signed 24-bit to float
+ 137:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****  */
+ 138:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** FORCE_INLINE float s242f(int32_t x)
+ 139:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+ 140:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     x = (x ^ S24SIGN) - S24SIGN; //sign extend aka ((x<<8)>>8)
+ 141:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     return (float)x * S242F_SCALE;
+ 142:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** }
+ 143:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /**
+ 144:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     Converts float to Signed 24-bit
+ 145:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****  */
+ 146:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** FORCE_INLINE int32_t f2s24(float x)
+ 147:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+ 148:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     x = x <= FBIPMIN ? FBIPMIN : x;
+ 149:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     x = x >= FBIPMAX ? FBIPMAX : x;
+ 150:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     return (int32_t)(x * F2S24_SCALE);
+ 151:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** }
+ 152:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+ 153:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /**
+ 154:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     Converts Signed 32-bit to float
+ 155:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****  */
+ 156:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** FORCE_INLINE float s322f(int32_t x)
+ARM GAS  /tmp/cc2MFgmD.s 			page 17
+
+
+ 157:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+ 158:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     return (float)x * S322F_SCALE;
+ 159:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** }
+ 160:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /**
+ 161:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     Converts float to Signed 24-bit
+ 162:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****  */
+ 163:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** FORCE_INLINE int32_t f2s32(float x)
+ 164:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+ 165:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     x = x <= FBIPMIN ? FBIPMIN : x;
+ 166:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     x = x >= FBIPMAX ? FBIPMAX : x;
+ 167:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     return (int32_t)(x * F2S32_SCALE);
+ 168:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** }
+ 169:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+ 170:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** #ifdef __cplusplus
+ 171:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+ 172:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** namespace daisy
+ 173:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+ 174:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /** @brief GPIO Port names */
+ 175:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** enum GPIOPort
+ 176:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+ 177:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     PORTA, /**< Port A */
+ 178:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     PORTB, /**< Port B */
+ 179:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     PORTC, /**< Port C */
+ 180:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     PORTD, /**< Port D */
+ 181:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     PORTE, /**< Port E */
+ 182:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     PORTF, /**< Port F */
+ 183:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     PORTG, /**< Port G */
+ 184:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     PORTH, /**< Port H */
+ 185:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     PORTI, /**< Port I */
+ 186:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     PORTJ, /**< Port J */
+ 187:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     PORTK, /**< Port K */
+ 188:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     PORTX, /**< Used as a dummy port to signal an invalid pin. */
+ 189:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** };
+ 190:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+ 191:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** /** @brief representation of hardware port/pin combination */
+ 192:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** struct Pin
+ 193:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** {
+ 194:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     GPIOPort port;
+ 195:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     uint8_t  pin;
+ 196:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+ 197:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     /** @brief Constructor creates a valid pin. 
+ 198:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****      *  @param pt GPIOPort between PA, and PK corresponding to STM32 Port.
+ 199:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****      *  @param pn pin number in range of 0-15
+ 200:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     */
+ 201:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     constexpr Pin(const GPIOPort pt, const uint8_t pn) : port(pt), pin(pn) {}
+ 202:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h **** 
+ 203:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     /** @brief Basic Constructor creates an invalid Pin object */
+ 204:/home/hubert/DaisyExamples/libDaisy/src/daisy_core.h ****     constexpr Pin() : port(PORTX), pin(255) {}
+ 176              		.loc 9 204 23 view .LVU36
+ 177 0004 4FF60B71 		movw	r1, #65291
+ 178              	.LBE182:
+ 179              	.LBE181:
+ 180              	.LBE180:
+ 181              	.LBE179:
+ 182              	.LBE178:
+ 183              	.LBB189:
+ 184              	.LBB190:
+ARM GAS  /tmp/cc2MFgmD.s 			page 18
+
+
+ 185              	.LBB191:
+ 186              	.LBB192:
+ 187 0008 6FF0F410 		mvn	r0, #15991028
+ 188              	.LBE192:
+ 189              	.LBE191:
+ 190              	.LBE190:
+ 191              	.LBE189:
+ 192              	.LBB206:
+ 193              	.LBB177:
+ 194              		.loc 8 167 20 view .LVU37
+ 195 000c 1A60     		str	r2, [r3]
+ 196              	.LVL8:
+ 197              		.loc 8 167 20 view .LVU38
+ 198              	.LBE177:
+ 199              	.LBE206:
+ 200              	.LBB207:
+ 201              	.LBI189:
+  58:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****     {
+ 202              		.loc 8 58 12 is_stmt 1 view .LVU39
+ 203              	.LBB203:
+ 204              	.LBI190:
+  84:/home/hubert/DaisyExamples/libDaisy/src/per/qspi.h ****             Pin io0; /**< & */
+ 205              		.loc 8 84 9 view .LVU40
+ 206              	.LBB195:
+ 207              	.LBI191:
+ 208              		.loc 9 204 15 view .LVU41
+ 209              		.loc 9 204 15 is_stmt 0 view .LVU42
+ 210              	.LBE195:
+ 211              	.LBB196:
+ 212              	.LBI196:
+ 213              		.loc 9 204 15 is_stmt 1 view .LVU43
+ 214              		.loc 9 204 15 is_stmt 0 view .LVU44
+ 215              	.LBE196:
+ 216              	.LBB197:
+ 217              	.LBI197:
+ 218              		.loc 9 204 15 is_stmt 1 view .LVU45
+ 219              		.loc 9 204 15 is_stmt 0 view .LVU46
+ 220              	.LBE197:
+ 221              	.LBB198:
+ 222              	.LBI198:
+ 223              		.loc 9 204 15 is_stmt 1 view .LVU47
+ 224              		.loc 9 204 15 is_stmt 0 view .LVU48
+ 225              	.LBE198:
+ 226              	.LBB199:
+ 227              	.LBI199:
+ 228              		.loc 9 204 15 is_stmt 1 view .LVU49
+ 229              		.loc 9 204 15 is_stmt 0 view .LVU50
+ 230              	.LBE199:
+ 231              	.LBB200:
+ 232              	.LBI200:
+ 233              		.loc 9 204 15 is_stmt 1 view .LVU51
+ 234              	.LBE200:
+ 235              	.LBE203:
+ 236              	.LBE207:
+ 237              	.LBB208:
+ 238              	.LBB209:
+  87:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     ~AudioHandle() {}
+ARM GAS  /tmp/cc2MFgmD.s 			page 19
+
+
+ 239              		.loc 7 87 21 is_stmt 0 view .LVU52
+ 240 000e 5A61     		str	r2, [r3, #20]
+ 241              	.LBE209:
+ 242              	.LBE208:
+ 243              	.LBB210:
+ 244              	.LBB204:
+ 245              	.LBB201:
+ 246              	.LBB193:
+ 247              		.loc 9 204 23 view .LVU53
+ 248 0010 D860     		str	r0, [r3, #12]
+ 249              	.LVL9:
+ 250              		.loc 9 204 23 view .LVU54
+ 251              	.LBE193:
+ 252              	.LBE201:
+ 253              	.LBE204:
+ 254              	.LBE210:
+ 255              	.LBB211:
+ 256              	.LBI208:
+  87:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     ~AudioHandle() {}
+ 257              		.loc 7 87 5 is_stmt 1 view .LVU55
+  87:/home/hubert/DaisyExamples/libDaisy/src/hid/audio.h ****     ~AudioHandle() {}
+ 258              		.loc 7 87 5 is_stmt 0 view .LVU56
+ 259              	.LBE211:
+ 260              	.LBB212:
+ 261              	.LBI212:
+ 109:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     ~AdcHandle() {}
+ 262              		.loc 6 109 5 is_stmt 1 view .LVU57
+ 109:/home/hubert/DaisyExamples/libDaisy/src/per/adc.h ****     ~AdcHandle() {}
+ 263              		.loc 6 109 5 is_stmt 0 view .LVU58
+ 264              	.LBE212:
+ 265              	.LBB213:
+ 266              	.LBI213:
+ 267              		.file 10 "/home/hubert/DaisyExamples/libDaisy/src/per/dac.h"
+   1:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** #pragma once
+   2:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** #ifndef DSY_DAC_H
+   3:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** #define DSY_DAC_H
+   4:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** #include "stm32h7xx_hal.h"
+   5:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** #include "daisy_core.h"
+   6:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** 
+   7:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** namespace daisy
+   8:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** {
+   9:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** /** @brief DAC handle for Built-in DAC Peripheral 
+  10:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****  *  @ingroup per_analog
+  11:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****  ** 
+  12:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****  ** For now only Normal Mode is supported,
+  13:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****  ** Sample and hold mode provides reduced power consumption, but requires a bit more setup.
+  14:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****  **
+  15:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****  ** For now connecting the DAC through other internal peripherals is also not supported.
+  16:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****  **
+  17:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****  ** Since the DAC channels have dedicated pins we don't need to pass in a pin config like with
+  18:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****  ** other modules. However, it is still important to not try to use the DAC pins for anything else.
+  19:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****  ** DAC Channel 1 is on PA4, and DAC Channel 2 is on PA5
+  20:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****  ***/
+  21:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** class DacHandle
+  22:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** {
+  23:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****   public:
+  24:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     /** Return Values for the DacHandle class */
+ARM GAS  /tmp/cc2MFgmD.s 			page 20
+
+
+  25:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     enum class Result
+  26:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     {
+  27:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         OK,
+  28:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         ERR,
+  29:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     };
+  30:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** 
+  31:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     /** Selects which channel(s) will be configured for use. */
+  32:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     enum class Channel
+  33:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     {
+  34:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         ONE,
+  35:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         TWO,
+  36:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         BOTH,
+  37:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     };
+  38:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** 
+  39:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     /** Sets the Mode for the DAC channels.
+  40:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****      **
+  41:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****      ** Polling mode uses the blocking mode to transmit a single value at a time.
+  42:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****      **
+  43:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****      ** DMA mode uses a buffer, and periodically transmits it triggering a 
+  44:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****      ** callback to fill the buffer when it is ready for more samples.
+  45:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****      ***/
+  46:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     enum class Mode
+  47:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     {
+  48:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         POLLING,
+  49:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         DMA,
+  50:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     };
+  51:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** 
+  52:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     /** Sets the number of bits per sample transmitted out of the DAC.
+  53:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****      ** The output range will be: 0V - VDDA
+  54:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****      ** The resolution will be roughly: bitdepth / (VDDA - 0V) 
+  55:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****      ***/
+  56:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     enum class BitDepth
+  57:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     {
+  58:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         BITS_8,
+  59:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         BITS_12
+  60:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     };
+  61:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** 
+  62:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     /** Sets whether the DAC output is buffered for higher drive ability. */
+  63:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     enum class BufferState
+  64:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     {
+  65:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         ENABLED,
+  66:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         DISABLED,
+  67:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     };
+  68:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** 
+  69:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     /** Configuration structure for initializing the DAC structure. */
+  70:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     struct Config
+  71:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     {
+  72:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         /** Target Samplerate in Hz used to configure the internal 
+  73:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****          ** timebase for DMA mode. Does nothing in POLLING mode.
+  74:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****          ** If the value is 0 at Init time this will default to 48000Hz 
+  75:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****          ** otherwise the driver will attempt meet the target.*/
+  76:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         uint32_t target_samplerate;
+  77:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** 
+  78:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         Channel     chn;
+  79:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         Mode        mode;
+  80:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         BitDepth    bitdepth;
+  81:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****         BufferState buff_state;
+ARM GAS  /tmp/cc2MFgmD.s 			page 21
+
+
+  82:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     };
+  83:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h **** 
+  84:/home/hubert/DaisyExamples/libDaisy/src/per/dac.h ****     DacHandle() : pimpl_(nullptr) {}
+ 268              		.loc 10 84 5 is_stmt 1 view .LVU59
+ 269              	.LBB214:
+ 270              		.loc 10 84 19 is_stmt 0 view .LVU60
+ 271 0012 1A62     		str	r2, [r3, #32]
+ 272              	.LVL10:
+ 273              		.loc 10 84 19 view .LVU61
+ 274              	.LBE214:
+ 275              	.LBE213:
+ 276              	.LBB215:
+ 277              	.LBI215:
+  40:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** 
+ 278              		.loc 5 40 5 is_stmt 1 view .LVU62
+  40:/home/hubert/DaisyExamples/libDaisy/src/hid/usb.h **** 
+ 279              		.loc 5 40 5 is_stmt 0 view .LVU63
+ 280              	.LBE215:
+ 281              	.LBB216:
+ 282              	.LBI178:
+ 283              		.file 11 "/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h"
+   1:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** #pragma once
+   2:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** #ifndef DSY_GPIO_H
+   3:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** #define DSY_GPIO_H
+   4:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** #include "daisy_core.h"
+   5:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** 
+   6:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** #ifdef __cplusplus
+   7:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** 
+   8:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** namespace daisy
+   9:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** {
+  10:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** /** @brief General Purpose I/O control 
+  11:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****  *  @details peripheral control over a single GPIO
+  12:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****  *  @ingroup peripheral
+  13:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****  *   
+  14:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****  *  Button Input (with internal Pullup resistor)
+  15:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****  *  @include GPIO_Input.cpp 
+  16:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****  * 
+  17:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****  *  Output Example (perfect for blinking an LED)
+  18:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****  *  @include GPIO_Output.cpp
+  19:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****  * 
+  20:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** */
+  21:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** class GPIO
+  22:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** {
+  23:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****   public:
+  24:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     /** @brief Mode of operation for the specified GPIO */
+  25:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     enum class Mode
+  26:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     {
+  27:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         INPUT,      /**< Input for reading state of pin */
+  28:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         OUTPUT,     /**< Output w/ push-pull configuration */
+  29:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         OPEN_DRAIN, /**< Output w/ open-drain configuration */
+  30:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         ANALOG,     /**< Analog for connection to ADC or DAC peripheral */
+  31:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     };
+  32:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** 
+  33:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     /** @brief Configures whether an internal Pull up or Pull down resistor is used. 
+  34:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****      *  
+  35:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****      * Internal Pull up/down resistors are typically 40k ohms, and will be between
+  36:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****      * 30k and 50k
+ARM GAS  /tmp/cc2MFgmD.s 			page 22
+
+
+  37:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****      * 
+  38:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****      * When the Pin is configured in Analog mode, the pull up/down resistors are
+  39:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****      * disabled by hardware. 
+  40:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****      */
+  41:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     enum class Pull
+  42:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     {
+  43:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         NOPULL,   /**< No pull up resistor */
+  44:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         PULLUP,   /**< Internal pull up enabled */
+  45:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         PULLDOWN, /**< Internal pull down enabled*/
+  46:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     };
+  47:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** 
+  48:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     /** @brief Output speed controls the drive strength, and slew rate of the pin */
+  49:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     enum class Speed
+  50:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     {
+  51:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         LOW,
+  52:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         MEDIUM,
+  53:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         HIGH,
+  54:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         VERY_HIGH,
+  55:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     };
+  56:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** 
+  57:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     /** @brief Configuration for a given GPIO */
+  58:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     struct Config
+  59:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     {
+  60:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         Pin   pin;
+  61:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         Mode  mode;
+  62:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         Pull  pull;
+  63:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         Speed speed;
+  64:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** 
+  65:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         /** Constructor with no arguments will prepare an invalid GPIO set as
+  66:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****          *  an input, with no pullup. 
+  67:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****          */
+  68:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         Config()
+  69:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         : pin(), mode(Mode::INPUT), pull(Pull::NOPULL), speed(Speed::LOW)
+  70:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         {
+  71:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         }
+  72:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     };
+  73:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h **** 
+  74:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****     GPIO() {}
+ 284              		.loc 11 74 5 is_stmt 1 view .LVU64
+ 285              	.LBB187:
+ 286              	.LBI179:
+  68:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         : pin(), mode(Mode::INPUT), pull(Pull::NOPULL), speed(Speed::LOW)
+ 287              		.loc 11 68 9 view .LVU65
+ 288              	.LBB185:
+ 289              	.LBB184:
+ 290              	.LBI181:
+ 291              		.loc 9 204 15 view .LVU66
+ 292              	.LBB183:
+ 293              		.loc 9 204 23 is_stmt 0 view .LVU67
+ 294 0014 1985     		strh	r1, [r3, #40]	@ movhi
+ 295              	.LVL11:
+ 296              		.loc 9 204 23 view .LVU68
+ 297              	.LBE183:
+ 298              	.LBE184:
+  69:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         {
+ 299              		.loc 11 69 57 discriminator 1 view .LVU69
+ 300 0016 5A63     		str	r2, [r3, #52]
+ARM GAS  /tmp/cc2MFgmD.s 			page 23
+
+
+ 301              	.LVL12:
+  69:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         {
+ 302              		.loc 11 69 57 discriminator 1 view .LVU70
+ 303              	.LBE185:
+ 304              	.LBE187:
+ 305              	.LBE216:
+ 306              	.LBB217:
+ 307              	.LBI217:
+ 308              		.loc 11 74 5 is_stmt 1 view .LVU71
+ 309              	.LBB218:
+ 310              	.LBI218:
+  68:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         : pin(), mode(Mode::INPUT), pull(Pull::NOPULL), speed(Speed::LOW)
+ 311              		.loc 11 68 9 view .LVU72
+ 312              	.LBB219:
+ 313              	.LBB220:
+ 314              	.LBI220:
+ 315              		.loc 9 204 15 view .LVU73
+ 316              	.LBB221:
+ 317              		.loc 9 204 23 is_stmt 0 view .LVU74
+ 318 0018 9987     		strh	r1, [r3, #60]	@ movhi
+ 319              	.LVL13:
+ 320              		.loc 9 204 23 view .LVU75
+ 321              	.LBE221:
+ 322              	.LBE220:
+  69:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         {
+ 323              		.loc 11 69 57 discriminator 1 view .LVU76
+ 324 001a 9A64     		str	r2, [r3, #72]
+ 325              	.LVL14:
+  69:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         {
+ 326              		.loc 11 69 57 discriminator 1 view .LVU77
+ 327              	.LBE219:
+ 328              	.LBE218:
+ 329              	.LBE217:
+ 330              	.LBB224:
+ 331              	.LBI224:
+  96:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     ~System() {}
+ 332              		.loc 4 96 5 is_stmt 1 view .LVU78
+  96:/home/hubert/DaisyExamples/libDaisy/src/sys/system.h ****     ~System() {}
+ 333              		.loc 4 96 5 is_stmt 0 view .LVU79
+ 334              	.LBE224:
+ 335              	.LBB225:
+ 336              	.LBI225:
+  20:/home/hubert/DaisyExamples/libDaisy/src/dev/codec_ak4556.h ****     ~Ak4556() {}
+ 337              		.loc 3 20 5 is_stmt 1 view .LVU80
+ 338              	.LBB226:
+ 339              	.LBI226:
+ 340              		.loc 11 74 5 view .LVU81
+ 341              	.LBB227:
+ 342              	.LBI227:
+  68:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         : pin(), mode(Mode::INPUT), pull(Pull::NOPULL), speed(Speed::LOW)
+ 343              		.loc 11 68 9 view .LVU82
+ 344              	.LBB228:
+ 345              	.LBB229:
+ 346              	.LBI229:
+ 347              		.loc 9 204 15 view .LVU83
+ 348              	.LBB230:
+ 349              		.loc 9 204 23 is_stmt 0 view .LVU84
+ARM GAS  /tmp/cc2MFgmD.s 			page 24
+
+
+ 350 001c A3F85810 		strh	r1, [r3, #88]	@ movhi
+ 351              	.LVL15:
+ 352              		.loc 9 204 23 view .LVU85
+ 353              	.LBE230:
+ 354              	.LBE229:
+  69:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         {
+ 355              		.loc 11 69 57 discriminator 1 view .LVU86
+ 356 0020 5A66     		str	r2, [r3, #100]
+ 357              	.LVL16:
+  69:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         {
+ 358              		.loc 11 69 57 discriminator 1 view .LVU87
+ 359              	.LBE228:
+ 360              	.LBE227:
+ 361              	.LBE226:
+ 362              	.LBE225:
+ 363              	.LBB234:
+ 364              	.LBI234:
+ 365              		.file 12 "/home/hubert/DaisyExamples/libDaisy/src/per/sai.h"
+   1:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** #pragma once
+   2:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** #ifndef DSY_SAI_H
+   3:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** #define DSY_SAI_H
+   4:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** 
+   5:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** #include "util/hal_map.h"
+   6:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** #include "daisy_core.h"
+   7:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** 
+   8:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** namespace daisy
+   9:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** {
+  10:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** /**
+  11:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  * Support for I2S Audio Protocol with different bit-depth, samplerate options
+  12:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  * Allows for master or slave, as well as freedom of selecting direction,
+  13:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  * and other behavior for each peripheral, and block.
+  14:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *
+  15:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  * DMA Transfer commands must use buffers located within non-cached memory or use cache maintenance
+  16:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  * To declare an unitialized global element in the DMA memory section:
+  17:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *    int32_t DSY_DMA_BUFFER_SECTOR my_buffer[96];
+  18:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *
+  19:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  * Callback functions will be called once per half of the buffer. In the above example,
+  20:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  * the callback function would be called once for every 48 samples.
+  21:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *
+  22:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  * Use SAI Handle like this:
+  23:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *
+  24:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  SaiHandle::Config sai_config;
+  25:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai_config.periph          = SaiHandle::Config::Peripheral::SAI_1;
+  26:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai_config.sr              = SaiHandle::Config::SampleRate::SAI_48KHZ;
+  27:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai_config.bit_depth       = SaiHandle::Config::BitDepth::SAI_24BIT;
+  28:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai_config.a_sync          = SaiHandle::Config::Sync::MASTER;
+  29:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai_config.b_sync          = SaiHandle::Config::Sync::SLAVE;
+  30:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai_config.a_dir           = SaiHandle::Config::Direction::RECEIVE;
+  31:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai_config.b_dir           = SaiHandle::Config::Direction::TRANSMIT;
+  32:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai_config.pin_config.fs   = {DSY_GPIOE, 4};
+  33:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai_config.pin_config.mclk = {DSY_GPIOE, 2};
+  34:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai_config.pin_config.sck  = {DSY_GPIOE, 5};
+  35:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai_config.pin_config.sa   = {DSY_GPIOE, 6};
+  36:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai_config.pin_config.sb   = {DSY_GPIOE, 3};
+  37:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  // Then Initialize
+  38:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  SaiHandle sai;
+  39:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai.Init(sai_config);
+ARM GAS  /tmp/cc2MFgmD.s 			page 25
+
+
+  40:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  // Now you can use it:
+  41:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  *  sai.StartDma(. . .);
+  42:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****  */
+  43:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** class SaiHandle
+  44:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** {
+  45:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****   public:
+  46:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****     /** Contains settings for initialising an SAI Interface */
+  47:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****     struct Config
+  48:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****     {
+  49:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         /** Specifies the internal peripheral to use (mapped to different hardware pins) */
+  50:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         enum class Peripheral
+  51:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         {
+  52:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             SAI_1,
+  53:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             SAI_2,
+  54:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         };
+  55:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** 
+  56:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         /** Rate at which samples will be streaming to/from the device. */
+  57:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         enum class SampleRate
+  58:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         {
+  59:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             SAI_8KHZ,
+  60:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             SAI_16KHZ,
+  61:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             SAI_32KHZ,
+  62:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             SAI_48KHZ,
+  63:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             SAI_96KHZ,
+  64:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             SAI_192KHZ,
+  65:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         };
+  66:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** 
+  67:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         /** Bit Depth that the hardware expects to be transferred to/from the device. */
+  68:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         enum class BitDepth
+  69:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         {
+  70:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             SAI_16BIT,
+  71:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             SAI_24BIT,
+  72:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             SAI_32BIT,
+  73:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         };
+  74:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** 
+  75:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         /** Specifies whether a particular block is the master or the slave
+  76:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****          ** If both are set to slave, no MCLK signal will be used, and it is
+  77:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****          ** expected that the codec will have its own xtal.
+  78:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****          */
+  79:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         enum class Sync
+  80:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         {
+  81:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             MASTER,
+  82:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             SLAVE,
+  83:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         };
+  84:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** 
+  85:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         /** Specifies the direction for each peripheral block. */
+  86:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         enum class Direction
+  87:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         {
+  88:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             TRANSMIT,
+  89:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             RECEIVE,
+  90:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         };
+  91:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** 
+  92:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         Peripheral periph;
+  93:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         struct
+  94:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         {
+  95:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****             Pin mclk, fs, sck, sa, sb;
+  96:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         } pin_config;
+ARM GAS  /tmp/cc2MFgmD.s 			page 26
+
+
+  97:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         SampleRate sr;
+  98:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         BitDepth   bit_depth;
+  99:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         Sync       a_sync, b_sync;
+ 100:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         Direction  a_dir, b_dir;
+ 101:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****     };
+ 102:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** 
+ 103:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****     /** Return values for SAI functions */
+ 104:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****     enum class Result
+ 105:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****     {
+ 106:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         OK,
+ 107:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****         ERR,
+ 108:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****     };
+ 109:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h **** 
+ 110:/home/hubert/DaisyExamples/libDaisy/src/per/sai.h ****     SaiHandle() : pimpl_(nullptr) {}
+ 366              		.loc 12 110 5 is_stmt 1 view .LVU88
+ 367              	.LBB235:
+ 368              		.loc 12 110 19 is_stmt 0 view .LVU89
+ 369 0022 1A67     		str	r2, [r3, #112]
+ 370              	.LVL17:
+ 371              		.loc 12 110 19 view .LVU90
+ 372              	.LBE235:
+ 373              	.LBE234:
+ 374              	.LBB236:
+ 375              	.LBB205:
+ 376              	.LBB202:
+ 377              	.LBB194:
+ 378              		.loc 9 204 23 view .LVU91
+ 379 0024 C3E90100 		strd	r0, r0, [r3, #4]
+ 380              	.LBE194:
+ 381              	.LBE202:
+ 382              	.LBE205:
+ 383              	.LBE236:
+ 384              	.LBB237:
+ 385              	.LBB188:
+ 386              	.LBB186:
+  69:/home/hubert/DaisyExamples/libDaisy/src/per/gpio.h ****         {
+ 387              		.loc 11 69 37 discriminator 1 view .LVU92
+ 388 0028 C3E90B22 		strd	r2, r2, [r3, #44]
+ 389              	.LBE186:
+ 390              	.LBE188:
+ 391              	.LBE237:
+ 392              	.LBB238:
+ 393              	.LBB223:
+ 394              	.LBB222:
+ 395 002c C3E91022 		strd	r2, r2, [r3, #64]
+ 396              	.LBE222:
+ 397              	.LBE223:
+ 398              	.LBE238:
+ 399              	.LBB239:
+ 400              	.LBB233:
+ 401              	.LBB232:
+ 402              	.LBB231:
+ 403 0030 C3E91722 		strd	r2, r2, [r3, #92]
+ 404              	.LBE231:
+ 405              	.LBE232:
+ 406              	.LBE233:
+ 407              	.LBE239:
+ARM GAS  /tmp/cc2MFgmD.s 			page 27
+
+
+ 408              	.LBE174:
+ 409              	.LBE173:
+ 410              	.LBE172:
+ 411              		.loc 1 34 1 view .LVU93
+ 412 0034 7047     		bx	lr
+ 413              	.L10:
+ 414 0036 00BF     		.align	2
+ 415              	.L9:
+ 416 0038 00000000 		.word	hardware
+ 417              		.cfi_endproc
+ 418              	.LFE2956:
+ 420              		.section	.init_array,"aw",%init_array
+ 421              		.align	2
+ 422 0000 00000000 		.word	_GLOBAL__sub_I_hardware(target1)
+ 423              		.global	hardware
+ 424              		.section	.bss.hardware,"aw",%nobits
+ 425              		.align	2
+ 428              	hardware:
+ 429 0000 00000000 		.space	116
+ 429      00000000 
+ 429      00000000 
+ 429      00000000 
+ 429      00000000 
+ 430              		.text
+ 431              	.Letext0:
+ 432              		.file 13 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 433              		.file 14 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 434              		.file 15 "/usr/arm-none-eabi/include/stdint.h"
+ 435              		.file 16 "/usr/lib/gcc/arm-none-eabi/16.2.0/include/stddef.h"
+ 436              		.file 17 "/usr/arm-none-eabi/include/c++/16.2.0/cmath"
+ 437              		.file 18 "/usr/arm-none-eabi/include/c++/16.2.0/bits/std_abs.h"
+ 438              		.file 19 "/usr/arm-none-eabi/include/c++/16.2.0/cstdlib"
+ 439              		.file 20 "/usr/arm-none-eabi/include/c++/16.2.0/cstdint"
+ 440              		.file 21 "/usr/arm-none-eabi/include/c++/16.2.0/type_traits"
+ 441              		.file 22 "/usr/arm-none-eabi/include/c++/16.2.0/bits/utility.h"
+ 442              		.file 23 "/usr/arm-none-eabi/include/c++/16.2.0/bits/stl_pair.h"
+ 443              		.file 24 "/usr/arm-none-eabi/include/c++/16.2.0/debug/debug.h"
+ 444              		.file 25 "/usr/arm-none-eabi/include/c++/16.2.0/bits/uses_allocator.h"
+ 445              		.file 26 "/usr/arm-none-eabi/include/c++/16.2.0/functional"
+ 446              		.file 27 "/usr/arm-none-eabi/include/c++/16.2.0/cstdarg"
+ 447              		.file 28 "/usr/arm-none-eabi/include/c++/16.2.0/cstdio"
+ 448              		.file 29 "/usr/arm-none-eabi/include/c++/16.2.0/cstring"
+ 449              		.file 30 "/usr/arm-none-eabi/include/c++/16.2.0/cstddef"
+ 450              		.file 31 "/usr/arm-none-eabi/include/sys/_types.h"
+ 451              		.file 32 "/usr/arm-none-eabi/include/sys/reent.h"
+ 452              		.file 33 "/usr/arm-none-eabi/include/sys/lock.h"
+ 453              		.file 34 "/usr/arm-none-eabi/include/math.h"
+ 454              		.file 35 "/usr/arm-none-eabi/include/stdlib.h"
+ 455              		.file 36 "/usr/arm-none-eabi/include/c++/16.2.0/math.h"
+ 456              		.file 37 "/usr/arm-none-eabi/include/c++/16.2.0/stdlib.h"
+ 457              		.file 38 "/usr/arm-none-eabi/include/c++/16.2.0/arm-none-eabi/thumb/v7e-m+dp/hard/bits/c++config.h
+ 458              		.file 39 "/home/hubert/DaisyExamples/libDaisy/src/dev/max11300.h"
+ 459              		.file 40 "/home/hubert/DaisyExamples/libDaisy/src/dev/sr_595.h"
+ 460              		.file 41 "/home/hubert/DaisyExamples/libDaisy/src/util/wav_format.h"
+ 461              		.file 42 "/home/hubert/DaisyExamples/libDaisy/src/dev/sdram.h"
+ 462              		.file 43 "/usr/arm-none-eabi/include/c++/16.2.0/bits/stl_iterator.h"
+ 463              		.file 44 "/usr/lib/gcc/arm-none-eabi/16.2.0/include/stdarg.h"
+ARM GAS  /tmp/cc2MFgmD.s 			page 28
+
+
+ 464              		.file 45 "/usr/arm-none-eabi/include/stdio.h"
+ 465              		.file 46 "/usr/arm-none-eabi/include/string.h"
+ 466              		.file 47 "/home/hubert/DaisyExamples/libDaisy/Middlewares/Third_Party/FatFs/src/integer.h"
+ 467              		.file 48 "/home/hubert/DaisyExamples/libDaisy/Middlewares/Third_Party/FatFs/src/ff.h"
+ 468              		.file 49 "<built-in>"
+ARM GAS  /tmp/cc2MFgmD.s 			page 29
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 main.cpp
+     /tmp/cc2MFgmD.s:20     .text._ZN5daisy9DaisySeedD2Ev:00000000 $t
+     /tmp/cc2MFgmD.s:27     .text._ZN5daisy9DaisySeedD2Ev:00000000 _ZN5daisy9DaisySeedD2Ev
+     /tmp/cc2MFgmD.s:27     .text._ZN5daisy9DaisySeedD2Ev:00000000 _ZN5daisy9DaisySeedD1Ev
+     /tmp/cc2MFgmD.s:76     .text.startup.main:00000000 $t
+     /tmp/cc2MFgmD.s:83     .text.startup.main:00000000 main
+     /tmp/cc2MFgmD.s:134    .text.startup.main:00000028 $d
+     /tmp/cc2MFgmD.s:428    .bss.hardware:00000000 hardware
+     /tmp/cc2MFgmD.s:139    .text.startup._GLOBAL__sub_I_hardware:00000000 $t
+     /tmp/cc2MFgmD.s:145    .text.startup._GLOBAL__sub_I_hardware:00000000 _GLOBAL__sub_I_hardware
+     /tmp/cc2MFgmD.s:416    .text.startup._GLOBAL__sub_I_hardware:00000038 $d
+     /tmp/cc2MFgmD.s:421    .init_array:00000000 $d
+     /tmp/cc2MFgmD.s:425    .bss.hardware:00000000 $d
+                           .group:00000000 _ZN5daisy9DaisySeedD5Ev
+
+UNDEFINED SYMBOLS
+_ZN5daisy9DaisySeed9ConfigureEv
+_ZN5daisy9DaisySeed4InitEb
+_ZN5daisy9DaisySeed6SetLedEb
+_ZN5daisy6System5DelayEm

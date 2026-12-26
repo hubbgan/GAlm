@@ -29,7 +29,7 @@ I mean you'll see it in near future.
 # Schematics & PCB
 
 ---
-Schematics you can find in a [Main.kicad_sch](design/PCB/Main/Main.kicad_sch) and PCB layout in a [Main.kicad_pcb](design/PCB/Main/Main.kicad_pcb).
+Schematics you can find in a [Main.kicad_sch](hardware/pcb/Main/Main.kicad_sch) and PCB layout in a [Main.kicad_pcb](hardware/pcb/Main/Main.kicad_pcb).
 
 ![Screenshot From 2026-12-26 13-25-13.png](../../Pictures/Screenshots/Screenshot%20From%202026-12-26%2013-25-13.png)
 ![Screenshot From 2026-12-26 13-26-18.png](../../Pictures/Screenshots/Screenshot%20From%202026-12-26%2013-26-18.png)

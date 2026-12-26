@@ -1,6 +1,13 @@
 # GAlm
 GAlm is guitar multi-effect with seed 3, 6 footswitches, 2x input jack, 2x output jack, aux in, aux out, expression pedal port and extension port.
 
+![Screenshot From 2026-12-26 13-24-00.png](../../Pictures/Screenshots/Screenshot%20From%202026-12-26%2013-24-00.png)
+
+# How to
+
+---
+I mean you'll see it in near future.
+
 # Ports
 
 ---
@@ -24,7 +31,18 @@ GAlm is guitar multi-effect with seed 3, 6 footswitches, 2x input jack, 2x outpu
 ---
 Schematics you can find in a [Main.kicad_sch](design/PCB/Main/Main.kicad_sch) and PCB layout in a [Main.kicad_pcb](design/PCB/Main/Main.kicad_pcb).
 
+![Screenshot From 2026-12-26 13-25-13.png](../../Pictures/Screenshots/Screenshot%20From%202026-12-26%2013-25-13.png)
+![Screenshot From 2026-12-26 13-26-18.png](../../Pictures/Screenshots/Screenshot%20From%202026-12-26%2013-26-18.png)
+
 # Software & Tools
 
 ---
 I mean you'll see it in near future.
+
+# Future plans
+
+---
+- Make desktop application
+- Make language to make effects
+- Make drivers
+- Make case

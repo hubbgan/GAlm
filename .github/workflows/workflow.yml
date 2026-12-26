@@ -4,32 +4,16 @@ on:
   pull_request:
 
 jobs:
-  tools_tests:
+  gerbers:
     runs-on: ubuntu-latest
-
+    container:
+      image: kicad/kicad:10.0
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-  verilog_tests:
-    runs-on: ubuntu-latest
+      - uses: actions/checkout@v6
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-  lint:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-  build:
-    runs-on: ubuntu-latest
-    needs:
-      - lint
-      - verilog_tests
-      - tools_tests
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
+      - name: DRC
+        run: |
+          kicad-cli pcb drc --exit-code-violations -o ./design/out/drc/drc.rpt ./design/PCB/main/Main.kicad_pcb
+      - name: Gerber
+        run: |
+          kicad-cli pcb export gerbers -o ./design/out/gerbers ./design/PCB/main/Main.kicad_pcb

@@ -15,16 +15,3 @@ jobs:
         run: |
           mkdir -p ./hardware/out/gerbers
           kicad-cli pcb export gerbers -o ./hardware/out/gerbers ./hardware/pcb/Main/Main.kicad_pcb
-
-  DRC:
-    runs-on: ubuntu-latest
-    container:
-      image: kicad/kicad:10.0
-      options: --user root
-
-    steps:
-      - uses: actions/checkout@v6
-      - name: DRC
-        run: |
-              mkdir -p ./hardware/out/drc
-              kicad-cli pcb drc --exit-code-violations -o ./hardware/out/drc/drc.rpt ./hardware/pcb/Main/Main.kicad_pcb

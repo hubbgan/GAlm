@@ -1,4 +1,4 @@
-"Id";"Designator";"Footprint";"Quantity";"Designation";"Supplier and ref";
+"Id";"Designator";"Footprint";"Quantity";"Designation";"Supplier and ref";Cost
 1;"A1";"Electrosmith_Daisy_Seed";1;"Electrosmith_Daisy_Seed_Rev4";;;
 2;"C2, C3, C4, C5, C6, C7, C9, C12, C13, C14, C15, C16, C17, C26, C28, C29, C38, C39, C41";"C_0402_1005Metric";19;"100nF";;;
 3;"C10, C11, C18, C19, C20, C21, C22, C24, C25, C33, C34";"C_0805_2012Metric";11;"10μF";;;
@@ -30,3 +30,7 @@
 29;"U2";"SOIC-8_3.9x4.9mm_P1.27mm";1;"NJM4556A";;;
 30;"U6, U8";"SOIC-8_3.9x4.9mm_P1.27mm";2;"TL072";;;
 31;"U7";"Converter_DCDC_TRACO_TSR-1_THT";1;"TSR_1-2450";;;
+32;None;None;1;STlink;;;
+33;None;None;1;Copper Tape;;;
+34;None;None;1;PCB;;;
+;;;;;=;;

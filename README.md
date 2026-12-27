@@ -1,7 +1,7 @@
 # GAlm
 GAlm is guitar multi-effect with seed 3, 6 footswitches, 2x input jack, 2x output jack, aux in, aux out, expression pedal port and extension port.
 
-![Screenshot From 2026-12-26 13-24-00.png](../../Pictures/Screenshots/Screenshot%20From%202026-12-26%2013-24-00.png)
+![Screenshot From 2026-12-27 11-31-12.png](../../Pictures/Screenshots/Screenshot%20From%202026-12-27%2011-31-12.png)
 
 # How to
 
@@ -29,10 +29,11 @@ I mean you'll see it in near future.
 # Schematics & PCB
 
 ---
-Schematics you can find in a [Main.kicad_sch](hardware/pcb/Main/Main.kicad_sch) and PCB layout in a [Main.kicad_pcb](hardware/pcb/Main/Main.kicad_pcb).
+Schematics you can find in a [Main.kicad_sch](hardware/pcb/Main/Main.kicad_sch) and PCB layout in a 
 
-![Screenshot From 2026-12-26 13-25-13.png](../../Pictures/Screenshots/Screenshot%20From%202026-12-26%2013-25-13.png)
-![Screenshot From 2026-12-26 13-26-18.png](../../Pictures/Screenshots/Screenshot%20From%202026-12-26%2013-26-18.png)
+![Screenshot From 2026-12-27 11-30-54.png](../../Pictures/Screenshots/Screenshot%20From%202026-12-27%2011-30-54.png)
+![Screenshot From 2026-12-27 11-32-07.png](../../Pictures/Screenshots/Screenshot%20From%202026-12-27%2011-32-07.png)
+![Screenshot From 2026-12-27 11-32-46.png](../../Pictures/Screenshots/Screenshot%20From%202026-12-27%2011-32-46.png)
 
 # Software & Tools
 

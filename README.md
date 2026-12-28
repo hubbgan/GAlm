@@ -1,47 +1,50 @@
 # GAlm
 GAlm is guitar multi-effect with seed 3, 6 footswitches, 2x input jack, 2x output jack, aux in, aux out, expression pedal port and extension port.
-
-![Screenshot From 2026-12-27 18-56-59.png](../../../Pictures/Screenshots/Screenshot%20From%202026-12-27%2018-56-59.png)
+![img_3.png](hardware/Images/img_3.png)
 
 # How to
-
----
-I mean you'll see it in near future.
+## Program daisy seed
+To program seed you need 
+- compile program
+  - go to the ./firmware/code/seed in the terminal
+  - write command "make"
+- put daisy seed in a dfu mode
+  - connect seed with your computer
+  - hold "BOOT" button
+  - press and release "RESET" button
+  - don't forget to release "BOOT" button
+- program seed
+  - just write command "make program-dfu" in same directory
 
 # Ports
 
----
-| Quantity |   Name    | Type |
-|:--------:|:---------:|:----:|
-|    2     |   Jack    |  IN  |
-|    2     |   Jack    | OUT  |
-|    1     |    Aux    |  IN  |
-|    1     |    Aux    | OUT  |
-|    1     |  DC Jack  |  IN  |
-|    1     |  EXP Ped  |  IN  |
-|    1     | Extension | OUT  |
+
+| Quantity |     Name     | Type |
+|:--------:|:------------:|:----:|
+|    2     |     Jack     |  IN  |
+|    2     |     Jack     | OUT  |
+|    1     |     Aux      |  IN  |
+|    1     |     Aux      | OUT  |
+|    1     | DC Jack (9V) |  IN  |
+|    1     |   EXP Ped    |  IN  |
+|    1     |  Extension   | OUT  |
   
 # Parts
-
----
 ### Label of all parts you can find in a [Main.csv](Main.csv)!
 
 # Schematics & PCB
+Schematics you can find in a [Main.kicad_sch](hardware/pcb/Main/Main.kicad_sch) and PCB layout in a [Main.kicad_pcb](hardware/pcb/Main/Main.kicad_pcb).  
+Whole project - [Main.kicad_pro](hardware/pcb/Main/Main.kicad_pro)
 
----
-Schematics you can find in a [Main.kicad_sch](hardware/pcb/Main/Main.kicad_sch) and PCB layout in a 
-![Screenshot From 2026-12-27 18-56-07.png](../../../Pictures/Screenshots/Screenshot%20From%202026-12-27%2018-56-07.png)
-![Screenshot From 2026-12-27 18-56-20.png](../../../Pictures/Screenshots/Screenshot%20From%202026-12-27%2018-56-20.png)
-![Screenshot From 2026-12-27 18-56-24.png](../../../Pictures/Screenshots/Screenshot%20From%202026-12-27%2018-56-24.png)
+Photos:
+![img_0.png](hardware/Images/img_0.png)
+![img_1.png](hardware/Images/img_1.png)
+![img_2.png](hardware/Images/img_2.png)
 
 # Software & Tools
-
----
-I mean you'll see it in near future.
+!SECTION IN WORK!
 
 # Future plans
-
----
 - Make desktop application
 - Make language to make effects
 - Make drivers

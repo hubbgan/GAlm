@@ -6,7 +6,7 @@ using namespace daisy;
 
 DaisySeed hardware;
 
-const size_t buffer_size = 7;
+const size_t buffer_size = 3;
 uint8_t DMA_BUFFER_MEM_SECTION buffer[buffer_size]{};
 
 volatile float drive = 1.0f;
@@ -22,7 +22,7 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
             sound = x/(1.0f+fabsf(x));
         }
 
-        if ((effect>>6) & 1) {
+        if ((effect>>6) & 1) { // distortion
             sound = std::max(-0.3f, std::min(0.3f, x));
         }
 
@@ -69,9 +69,9 @@ int main()
         if (transfer_done) {
             transfer_done = false;
 
-            drive = (((uint16_t)buffer[0]<<8)|(uint16_t)buffer[1])/100.0f;
-            volume = (((uint16_t)buffer[2]<<8)|(uint16_t)buffer[3])/1000.0f;
-            effect = buffer[6];
+            drive = float(buffer[0])/100.0f;
+            volume = float(buffer[1])/1000.0f;
+            effect = buffer[3];
 
             spiHandle.DmaReceive(buffer, buffer_size, nullptr, SpiDmaHandle, nullptr);
         }

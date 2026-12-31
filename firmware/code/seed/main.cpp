@@ -6,24 +6,38 @@ using namespace daisy;
 
 DaisySeed hardware;
 
-const size_t buffer_size = 3;
+const size_t buffer_size = 24;
 uint8_t DMA_BUFFER_MEM_SECTION buffer[buffer_size]{};
 
-volatile float drive = 1.0f;
+volatile float drive0 = 0.0f;
+volatile float drive1 = 0.0f;
+volatile float drive2 = 0.0f;
+volatile float threshold = 0.0f;
 volatile float volume = 1.0f;
-volatile uint8_t effect = 0;
+volatile uint8_t effect[3] = {0,0,0};
 
 void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, size_t size) {
     for (size_t i = 0; i < size; i++) {
         float sound = in[0][i];
-        float x = in[0][i] * drive;
 
-        if ((effect>>7) & 1) { // overdrive
-            sound = x/(1.0f+fabsf(x));
+        if (effect[0] == true) {
+            sound = in[0][i]*drive0/(1.0f+fabsf(in[0][i]*drive0));
         }
 
-        if ((effect>>6) & 1) { // distortion
-            sound = std::max(-0.3f, std::min(0.3f, x));
+        if (effect[1] == true) {
+            sound = std::max(-0.3f, std::min(0.3f, in[0][i]*drive1));
+        }
+
+        if (effect[2] == true) {
+            float x = in[0][i]*drive2;
+            if (x > threshold) {
+                sound = threshold;
+            }
+            if (x < -threshold) {
+                sound = -threshold;
+            } else {
+                sound = x;
+            }
         }
 
         sound *= volume;
@@ -69,10 +83,14 @@ int main()
         if (transfer_done) {
             transfer_done = false;
 
-            drive = float(buffer[0])/100.0f;
-            volume = float(buffer[1])/1000.0f;
-            effect = buffer[3];
+            drive0 = float(buffer[1])/100.0f;
+            drive1 = float(buffer[9])/100.0f;
+            drive2 = float(buffer[17])/100.0f;
+            threshold = float(buffer[18]) / 100.0f;
 
+            effect[0] = buffer[0];
+            effect[1] = buffer[8];
+            effect[2] = buffer[16];
             spiHandle.DmaReceive(buffer, buffer_size, nullptr, SpiDmaHandle, nullptr);
         }
     }

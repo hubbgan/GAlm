@@ -15,6 +15,14 @@ To program seed you need
   - don't forget to release "BOOT" button
 - program seed
   - just write command "make program-dfu" in same directory
+## Program stm - LINUX
+- install STM32CubeIDE for Visual Studio Code in vs code
+- in vs code open [stm_code](firmware/code/stm/stm_code)
+- hit build in the left bottom corner
+- install st link tools by sudo apt install stlink-tools
+- connect st link to the board on test points !remember always unplug power when you programming
+- write in the terminal st-info --probe and check for errors
+- then write st-flash write path_to_.bin_file 0x08000000
 
 # Ports
 | Quantity |     Name     | Type |

@@ -2,3 +2,4 @@
 ./hardware/pcb/Main/.history
 ./hardware/pcb/Main/*.kicad_prl
 ./hardware/pcb/Main/*.lck
+.idea

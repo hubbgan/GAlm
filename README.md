@@ -1,6 +1,6 @@
 # GAlm
 GAlm is guitar multi-effect with daisy seed, 3 footswitches, 2x input jack, 2x output jack, aux in, aux out, expression pedal port and extension port.
-![img_3.png](hardware/Images/img_3.png)
+![img_0.png](hardware/Images/img_0.png)
 
 # How to
 ## Program daisy seed
@@ -17,8 +17,6 @@ To program seed you need
   - just write command "make program-dfu" in same directory
 
 # Ports
-
-
 | Quantity |     Name     | Type |
 |:--------:|:------------:|:----:|
 |    2     |     Jack     |  IN  |
@@ -34,12 +32,12 @@ To program seed you need
 
 # Schematics & PCB
 Schematics you can find in a [Main.kicad_sch](hardware/pcb/Main/Main.kicad_sch) and PCB layout in a [Main.kicad_pcb](hardware/pcb/Main/Main.kicad_pcb).  
-Whole project - [Main.kicad_pro](hardware/pcb/Main/Main.kicad_pro)
+Whole project [Main.kicad_pro](hardware/pcb/Main/Main.kicad_pro)
 
 Photos:
- - ![img_0.png](hardware/Images/img_0.png)
  - ![img_1.png](hardware/Images/img_1.png)
  - ![img_2.png](hardware/Images/img_2.png)
+ - ![img_3.png](hardware/Images/img_3.png)
  - ![img_4.png](hardware/Images/img_4.png)
 
 # Future plans

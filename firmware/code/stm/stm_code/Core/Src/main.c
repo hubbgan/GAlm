@@ -1,169 +1,28 @@
 #include "main.h"
-#include "Lib/ili9341/ili9341.h"
-#include "Lib/ili9341/fonts.h"
-#include <stddef.h>
+
 #include <stdint.h>
-#include <stdio.h>
-#include <stdbool.h>
 
-#define EFFECTS_COUNT 3
-#define DELAY 50
-#define FOOTSWITCHES 3
-
-uint8_t curr_effect = 0;
-uint8_t curr_value = 0;
-uint8_t counter = 0;
-
-SPI_HandleTypeDef hspi1;
-SPI_HandleTypeDef hspi2;
+#include "basics.h"
+#include "input.h"
+#include "screen.h"
+#include "spi.h"
 
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_SPI1_Init(void);
 static void MX_SPI2_Init(void);
 
-typedef struct {
-  GPIO_TypeDef* port;
-  uint16_t pin;
-  uint8_t state;
-  uint32_t last_time;
-} Button_t;
-
-typedef struct {
-  uint8_t isActive;
-  uint8_t values[6];
-  uint8_t padding;
-  const char* name;
-} Effect_t;
-
-Effect_t effects[EFFECTS_COUNT] = {
-  {true, {50, 20, 10, 0, 0, 0}, 0, "FUZZ"},
-  {true, {30, 40, 60, 0, 0, 0}, 0, "SOFT"},
-  {true, {80, 10, 90, 0, 0, 0}, 0, "HARD"},
-};
-
-Button_t quick_actions_buttons[3] = {
-  {GPIOF, GPIO_PIN_0, 1, 0}, // Menu
-  {GPIOF, GPIO_PIN_1, 1, 0}, // Exit 
-  {GPIOA, GPIO_PIN_0, 1, 0}, // Save
-}; 
-
-Button_t move_buttons[6] = {
-  {GPIOA,  GPIO_PIN_1, 1, 0}, // 0: Move: Press
-  {GPIOA,  GPIO_PIN_2, 1, 0}, // 1: Move: Bottom
-  {GPIOA,  GPIO_PIN_3, 1, 0}, // 2: Move: Top
-  {GPIOA,  GPIO_PIN_4, 1, 0}, // 3: Move: Left
-  {GPIOA,  GPIO_PIN_5, 1, 0}, // 4: Move: Right
-  {GPIOB, GPIO_PIN_10, 1, 0}, // 5: Move: Next
-};
-
-Button_t footswitches[FOOTSWITCHES] = {
-  {GPIOA, GPIO_PIN_7, 1, 0}, // Footswitch: 0
-  {GPIOA, GPIO_PIN_6, 1, 0}, // Footswitch: 1
-  {GPIOA, GPIO_PIN_8, 1, 0}, // Footswitch: 2
-};
-
-uint32_t debounce_clk = 25;              // In ms
-uint32_t debounce_clk_footswitches = 50; // In ms
-int16_t encoder_count = 0;
-
-int8_t readButtonGroup(Button_t buttons[], size_t size) {
-  uint32_t now = HAL_GetTick();
-
-  for (uint8_t i = 0; i < size; i++) {
-    Button_t* curr_button = &buttons[i];
-
-    uint8_t pin_state = HAL_GPIO_ReadPin(curr_button->port, curr_button->pin);
-    if (pin_state != curr_button->state && (now - curr_button->last_time) > debounce_clk) {
-      curr_button->last_time = now;
-      curr_button->state = pin_state;
-
-      if (curr_button->state == GPIO_PIN_RESET) {
-        return i;
-      }
+void updateActiveEffects() {
+    uint8_t curr = 0;
+    for (size_t i = 0; i < EFFECTS_COUNT; i++) {
+        if (effects[i].is_shown && curr < MAX_SHOWN_EFFECTS_COUNT) {
+            effects[i].is_active = footswitches[curr].current_state;
+            curr++;
+        }
     }
-  }
-
-  return -1;
 }
 
-uint8_t readFootswitchesGroup(Button_t footswitches[], size_t size, uint8_t toggled_list[]) {
-  uint32_t now = HAL_GetTick();
-  uint8_t toggled_count = 0;
-
-  for (uint8_t i = 0; i < size; i++) {
-    Button_t* curr_footswitch = &footswitches[i];
-
-    uint8_t pin_state = HAL_GPIO_ReadPin(curr_footswitch->port, curr_footswitch->pin);
-    if (pin_state != curr_footswitch->state && (now - curr_footswitch->last_time) > debounce_clk_footswitches) {
-      curr_footswitch->last_time = now;
-      curr_footswitch->state = pin_state;
-
-      toggled_list[toggled_count] = i;
-      toggled_count++;
-    }
-  }
-
-  return toggled_count;
-}
-
-uint8_t last_enc_A = 1;
-void readEncoder(void) {
-  uint8_t curr_enc_A = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_11);
-
-  if (last_enc_A == 1 && curr_enc_A == 0) {
-    if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_12) == GPIO_PIN_SET) {
-      if (encoder_count < 100) encoder_count++;
-    } else {
-      if (encoder_count > 0) encoder_count--;
-    }
-  }
-  last_enc_A = curr_enc_A;
-}
-
-void sendThroughSPI(void) {
-  const size_t spi_packet_size = 8 * EFFECTS_COUNT;
-  uint8_t spi_packet[spi_packet_size];
-
-  for (size_t i = 0; i < EFFECTS_COUNT; i++) {
-    size_t offset = i * 8;
-
-    spi_packet[0 + offset] = effects[i].isActive;
-    spi_packet[1 + offset] = effects[i].values[0];
-    spi_packet[2 + offset] = effects[i].values[1];
-    spi_packet[3 + offset] = effects[i].values[2];
-    spi_packet[4 + offset] = effects[i].values[3];
-    spi_packet[5 + offset] = effects[i].values[4];
-    spi_packet[6 + offset] = effects[i].values[5];
-    spi_packet[7 + offset] = 0;
-  }
-
-  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, GPIO_PIN_RESET);
-  HAL_SPI_Transmit(&hspi2, spi_packet, spi_packet_size, 100);
-  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, GPIO_PIN_SET);
-}
-
-void clear(void) {
-  ILI9341_FillScreen(ILI9341_BLACK);
-}
-
-void drawMenu(void) {
-  char buf[16];
-
-  for (uint8_t i = 0; i < EFFECTS_COUNT; i++) {
-    uint16_t bg = (i == curr_effect) ? ILI9341_BLUE : ILI9341_BLACK;
-    ILI9341_WriteString(30 + (i * 65), 30, effects[i].name, Font_11x18, ILI9341_WHITE, bg);
-  }
-
-  for (uint8_t v = 0; v < 6; v++) {
-    uint16_t x = 30 + ((v % 3) * 65);
-    uint16_t y = (v < 3) ? 100 : 160;
-    uint16_t color = (v == curr_value) ? ILI9341_YELLOW : ILI9341_WHITE;
-
-    snprintf(buf, sizeof(buf), "%u", effects[curr_effect].values[v]);
-    ILI9341_WriteString(x, y, buf, Font_11x18, color, ILI9341_BLACK);
-  }
-}
+static uint8_t spi_count = 0;
 
 int main(void)
 {
@@ -174,48 +33,16 @@ int main(void)
   MX_SPI1_Init();
   MX_SPI2_Init();
 
-  ILI9341_Init();
-  clear();
-
-  encoder_count = effects[curr_effect].values[curr_value];
-  int16_t last_encoder = encoder_count;
-  bool screen_dirty = true; 
-
   while (1)
   {
+      readFootswitchesStates(footswitches, FOOTSWITCHES_COUNT);
+      updateActiveEffects();
 
-    int8_t move_btn = readButtonGroup(move_buttons, 6);
-    if (move_btn != -1) {
-      if (move_btn == 5) { 
-        curr_value = (curr_value + 1) % 6;
-      } else if (move_btn == 3) { 
-        curr_effect = (curr_effect == 0) ? (EFFECTS_COUNT - 1) : (curr_effect - 1);
-      } else if (move_btn == 4) { 
-        curr_effect = (curr_effect + 1) % EFFECTS_COUNT;
+      if (spi_count >= SENDING_CYCLE_RATE) {
+          sendPacket();
+          spi_count = 0;
       }
-      encoder_count = effects[curr_effect].values[curr_value];
-      last_encoder = encoder_count;
-      screen_dirty = true;
-    }
-
-    readEncoder();
-    if (encoder_count != last_encoder) {
-      last_encoder = encoder_count;
-      effects[curr_effect].values[curr_value] = (uint8_t)encoder_count;
-      screen_dirty = true;
-    }
-
-
-    if (screen_dirty) {
-      screen_dirty = false;
-      drawMenu();
-    }
-
-    counter++;
-    if (counter >= DELAY) {
-      counter = 0;
-      sendThroughSPI();
-    }
+      spi_count++;
   }
 }
 

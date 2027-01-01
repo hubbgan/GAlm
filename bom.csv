@@ -1,15 +1,15 @@
 "﻿""Id""";Designator;Footprint;Quantity;Designation;Supplier and ref;Unit price (EUR, incl. VAT);Total (EUR)
 1;A1;Electrosmith_Daisy_Seed;1;Daisy Seed3;https://daisy.audio/products/seed3;40.257;40.26
 2;C9, C12, C13, C14, C15, C16, C17, C26, C28, C29, C38, C39, C41, C42, C43, C54;C_0402_1005Metric;16;100nF 16V X7R CL05B104KO5NNNC;https://www.mouser.pl/c/?q=CL05B104KO5NNNC;0.056;0.90
-3;C23, C27, C30, C33, C44, C45, C46, C47, C48, C52, C53, C34, C49, C50;C_0603_1608Metric;14;10uF 25V X5R CL10A106MA8NRNC;https://www.mouser.pl/c/?q=CL10A106MA8NRNC;0.181;2,53
-5;C35, C36;CP_Elec_6.3x7.7;2;220uF 16V EEE-FK1C221P;https://www.mouser.pl/c/?q=EEE-FK1C221P;0.678;1.36
+3;C23, C27, C30, C33, C44, C45, C46, C47, C48, C52, C53, C34, C49, C50;C_0603_1608Metric;14;10uF 25V X5R CL10A106MA8NRNC;https://www.mouser.pl/c/?q=CL10A106MA8NRNC;0.181;2.53
+5;C35, C36;CP_Elec_6.3x7.7;2;220uF 16V 865080345012;https://www.mouser.pl/en/ProductDetail/Wurth-Elektronik/865080345012?qs=sGAEpiMZZMsh%252B1woXyUXj4jKQI6sNRw6l3FV9Riczwc%3D;0.678;1.36
 6;C37, C40, C51;C_0402_1005Metric;3;1uF 25V X5R CL05A105KA5NQNC;https://www.mouser.pl/c/?q=CL05A105KA5NQNC;0.090;0.27
 7;D1;D_DO-41_SOD81_P10.16mm_Horizontal;1;1N5819;https://www.mouser.pl/en/ProductDetail/Taiwan-Semiconductor/1N5819?qs=JV7lzlMm3yIth1qI1UYt0Q%3D%3D;0.339;0.34
 8;D3, D4, D11;LED_0805_2012Metric;3;Green LED APT2012SGC;https://www.mouser.pl/c/?q=APT2012SGC;0.203;0.61
 9;D7, D8, D12;LED_0805_2012Metric;3;Red LED APT2012SURCK;https://www.mouser.pl/c/?q=APT2012SURCK;0.203;0.61
-10;J1;Jack_6.35mm_Neutrik_NMJ6HCD2_Horizontal;1;NMJ6HCD2;https://www.mouser.pl/en/ProductDetail/Neutrik/NMJ6HCD2?qs=ZNZTMDotSRlKYl2qFVJbQA%3D%3D;2.336;2.34
+10;J1, J9;Jack_6.35mm_Neutrik_NMJ6HCD2_Horizontal;2;NMJ6HCD2;https://www.mouser.pl/en/ProductDetail/Neutrik/NMJ6HCD2?qs=ZNZTMDotSRlKYl2qFVJbQA%3D%3D;2.336;4.67
 11;J2, J8;Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal;2;SJ-3523-SMT-TR;https://www.mouser.pl/c/?q=SJ-3523-SMT-TR;1.469;2.94
-12;J3, J4, J5, J6, J9;Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal;5;NMJ4HCD2;https://www.mouser.pl/en/ProductDetail/Neutrik/NMJ4HCD2?qs=SzdD80gJ2cAr9Xh3wJi7nw%3D%3D;2.463;12.32
+12;J3, J4, J5, J6;Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal;4;NMJ4HCD2;https://www.mouser.pl/en/ProductDetail/Neutrik/NMJ4HCD2?qs=SzdD80gJ2cAr9Xh3wJi7nw%3D%3D;2.463;9.85
 13;J7;BarrelJack_SwitchcraftConxall_RAPC10U_Horizontal;1;RAPC10U;https://www.mouser.pl/en/ProductDetail/Switchcraft/RAPC10U?qs=3W124f6PrX2%2FCL3Hzeh09Q%3D%3D;2.259;2.26
 14;J11;PinSocket_1x14_P2.54mm_Vertical_SMD_Pin1Left;1;Harwin M20-7861442 (14 pin);https://www.mouser.pl/c/?q=M20-7861442;1.807;1.81
 15;R3, R4, R19, R20;R_0402_1005Metric;4;1M 1% RC0402FR-071ML;https://www.mouser.pl/c/?q=RC0402FR-071ML;0.068;0.27
@@ -23,23 +23,24 @@
 23;S6, S7, S10;SW_FS57003PLT2B2M2QE;3;FS57003PLT2B2M2QE;https://www.mouser.pl/en/ProductDetail/E-Switch/FS57003PLT2B2M2QE?qs=1mbolxNpo8eQOnwwxxA31g%3D%3D;9.008;27.02
 24;SW1, SW2, SW3, SW4, SW5, SW6, SW7, SW8;SW_Push_1P1T_NO_CK_KMR2;8;KMR241NG LFS;https://www.mouser.pl/en/ProductDetail/CK/KMR241NG-LFS?qs=3gW96gqhLboz4V0wlZj3gQ%3D%3D;0.678;5.42
 25;SW10;RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm;1;EC11E1834403;https://www.mouser.pl/en/ProductDetail/Alps-Alpine/EC11E1834403?qs=PoKhxlfUXjIy7zQwOBLV6A%3D%3D;5.637;5.64
-31;U1;LQFP-48_7x7mm_P0.5mm;1;STM32G030C8T6;https://www.mouser.pl/en/ProductDetail/STMicroelectronics/STM32G030C8T6?qs=uwxL4vQweFMKBA8wRRkiWA%3D%3D;2.336;2.34
-32;U2;SOIC-8_3.9x4.9mm_P1.27mm;1;NJM4556AM-TE1;https://www.mouser.pl/c/?q=NJM4556AM-TE1;1.794;1.79
-33;U6, U8;SOIC-8_3.9x4.9mm_P1.27mm;2;TL072ACDT;https://www.mouser.pl/en/ProductDetail/STMicroelectronics/TL072ACDT?qs=YOAEcAN%252BEecOpcGlIX1OYw%3D%3D;1.749;3.50
-34;U7;Converter_DCDC_TRACO_TSR-1_THT;1;TSR 1-2450;https://www.mouser.pl/en/ProductDetail/TRACO-Power/TSR-1-2450?qs=ckJk83FOD0XFKqda0Mzkgw%3D%3D;6.444;6.44
-35;NONE;NONE;1;ST-Link V2 ;https://sklep.msalamon.pl/produkt/programator-st-link-v2-do-stm32-i-stm8-rozowy/;4.132;4.13
-36;NONE;NONE;1;Copper tape;https://allegro.pl/listing?string=tasma%20miedziana%20ekranujaca;3.389;3.39
-37;NONE;NONE;1;PCB (minimum batch incl. shipping);https://jlcpcb.com/;13.556;13.56
-38;NONE;NONE;1;Tweezers (set of 3);https://allegro.pl/listing?string=zestaw%20peset;4.519;4.52
-39;NONE;NONE;1;2.8in TFT display ILI9341 with SD;https://sklep.msalamon.pl/produkt/wyswietlacz-tft-lcd-28%E2%80%B3-240x320px-z-czytnikiem-sd-spi-ili9341/;11.023;11.02
+26;U1;LQFP-48_7x7mm_P0.5mm;1;STM32G030C8T6;https://www.mouser.pl/en/ProductDetail/STMicroelectronics/STM32G030C8T6?qs=uwxL4vQweFMKBA8wRRkiWA%3D%3D;2.336;2.34
+27;U2;SOIC-8_3.9x4.9mm_P1.27mm;1;NJM4556AM-TE1;https://www.mouser.pl/c/?q=NJM4556AM-TE1;1.794;1.79
+28;U6, U8;SOIC-8_3.9x4.9mm_P1.27mm;2;TL072ACDT;https://www.mouser.pl/en/ProductDetail/STMicroelectronics/TL072ACDT?qs=YOAEcAN%252BEecOpcGlIX1OYw%3D%3D;1.749;3.50
+29;U7;Converter_DCDC_TRACO_TSR-1_THT;1;TSR 1-2450;https://www.mouser.pl/en/ProductDetail/TRACO-Power/TSR-1-2450?qs=ckJk83FOD0XFKqda0Mzkgw%3D%3D;6.444;6.44
+30;NONE;NONE;1;ST-Link V2 ;https://sklep.msalamon.pl/produkt/programator-st-link-v2-do-stm32-i-stm8-rozowy/;4.132;4.13
+31;NONE;NONE;1;Copper tape;https://allegro.pl/listing?string=tasma%20miedziana%20ekranujaca;3.389;3.39
+32;NONE;NONE;1;PCB (minimum batch incl. shipping);https://jlcpcb.com/;13.556;13.56
+33;NONE;NONE;1;Tweezers (set of 3);https://allegro.pl/listing?string=zestaw%20peset;4.519;4.52
+34;NONE;NONE;1;2.8in TFT display ILI9341 with SD;https://sklep.msalamon.pl/produkt/wyswietlacz-tft-lcd-28%E2%80%B3-240x320px-z-czytnikiem-sd-spi-ili9341/;11.023;11.02
+35;R43, R44;R_0402_1005Metric;2;SMD 0402 2K2 5%;https://www.mouser.pl/en/ProductDetail/Walsin/WR04X222-JTL?qs=sGAEpiMZZMtlubZbdhIBIO6gLQ25xNI8S2OFnQgcCBI%3D;0.108;0.22
 Category;Total (EUR);NONE;NONE;NONE;NONE;NONE;NONE
 Modules and display;51.28;NONE;NONE;NONE;NONE;NONE;NONE
 Switches and encoder;38.08;NONE;NONE;NONE;NONE;NONE;NONE
-Tools and supplies;12,04;NONE;NONE;NONE;NONE;NONE;NONE
-Connectors;21.67;NONE;NONE;NONE;NONE;NONE;NONE
+Tools and supplies;12.04;NONE;NONE;NONE;NONE;NONE;NONE
+Connectors;21.53;NONE;NONE;NONE;NONE;NONE;NONE
 ICs and power;14.07;NONE;NONE;NONE;NONE;NONE;NONE
 PCB;13.56;NONE;NONE;NONE;NONE;NONE;NONE
 Capacitors;5.06;NONE;NONE;NONE;NONE;NONE;NONE
-Resistors;2.32;NONE;NONE;NONE;NONE;NONE;NONE
+Resistors;2.54;NONE;NONE;NONE;NONE;NONE;NONE
 Diodes and LEDs;1.56;NONE;NONE;NONE;NONE;NONE;NONE
-TOTAL;159,64;"";NONE;NONE;NONE;NONE;NONE
+TOTAL;159.72;"";NONE;NONE;NONE;NONE;NONE

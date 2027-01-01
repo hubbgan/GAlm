@@ -1279,7 +1279,7 @@
   <commands xmi:id="_b-gHJAUBEfKbSORndp3-hA" elementId="org.eclipse.cdt.ui.specific_content_assist.command" commandName="C/C++ Content Assist" description="A parameterizable command that invokes content assist with a single completion proposal category" category="_b-fgAgUBEfKbSORndp3-hA">
     <parameters xmi:id="_b-gHJQUBEfKbSORndp3-hA" elementId="org.eclipse.cdt.ui.specific_content_assist.category_id" name="type" optional="false"/>
   </commands>
-  <commands xmi:id="_b-gHJgUBEfKbSORndp3-hA" elementId="org.eclipse.ui.edit.revertToSaved" commandName="Revert to Saved" description="Revert to the last saved state" category="_b-fgAgUBEfKbSORndp3-hA"/>
+  <commands xmi:id="_b-gHJgUBEfKbSORndp3-hA" elementId="org.eclipse.ui.edit.revertToSaved" commandName="Revert to Saved" description="Revert to the last saved current_state" category="_b-fgAgUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-gHJwUBEfKbSORndp3-hA" elementId="org.eclipse.ui.views.properties.NewPropertySheetCommand" commandName="Properties" category="_b-fgHwUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-gHKAUBEfKbSORndp3-hA" elementId="org.eclipse.ui.navigate.addToWorkingSet" commandName="Add to Working Set" description="Adds the selected object to a working set." category="_b-fgAgUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-gHKQUBEfKbSORndp3-hA" elementId="org.eclipse.debug.ui.commands.RunToLine" commandName="Run to Line" description="Resume and break when execution reaches the current line" category="_b-fgGAUBEfKbSORndp3-hA"/>
@@ -1308,7 +1308,7 @@
   <commands xmi:id="_b-gHQAUBEfKbSORndp3-hA" elementId="org.eclipse.ui.edit.text.toggleBlockSelectionMode" commandName="Toggle Block Selection" description="Toggle block / column selection in the current text editor" category="_b-fgAgUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-gHQQUBEfKbSORndp3-hA" elementId="org.eclipse.cdt.ui.refactor.extract.function" commandName="Extract Function - Refactoring " description="Extracts a function for the selected list of expressions or statements" category="_b-fgEAUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-gHQgUBEfKbSORndp3-hA" elementId="org.eclipse.ui.navigate.goToResource" commandName="Go to Resource" description="Go to a particular resource in the active view" category="_b-fgCAUBEfKbSORndp3-hA"/>
-  <commands xmi:id="_b-gHQwUBEfKbSORndp3-hA" elementId="org.eclipse.ui.window.resetPerspective" commandName="Reset Perspective" description="Reset the current perspective to its default state" category="_b-fgDQUBEfKbSORndp3-hA"/>
+  <commands xmi:id="_b-gHQwUBEfKbSORndp3-hA" elementId="org.eclipse.ui.window.resetPerspective" commandName="Reset Perspective" description="Reset the current perspective to its default current_state" category="_b-fgDQUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-gHRAUBEfKbSORndp3-hA" elementId="org.eclipse.remote.ui.command.openTerminal" commandName="Open Command Shell" category="_b-fgHwUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-gHRQUBEfKbSORndp3-hA" elementId="AnsiConsole.command.enable_disable" commandName="Enable / Disable ANSI Support" description="Enable / disable ANSI Support" category="_b-fgCQUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-gHRgUBEfKbSORndp3-hA" elementId="com.st.stm32cube.ide.mpu.linux.ide.command.setupopenstlinux" commandName="Setup OpenSTLinux" description="Setup OpenSTLinux" category="_b-fgHwUBEfKbSORndp3-hA"/>
@@ -1411,7 +1411,7 @@
   <commands xmi:id="_b-guagUBEfKbSORndp3-hA" elementId="org.eclipse.ui.edit.text.folding.toggle" commandName="Toggle Folding" description="Toggles folding in the current editor" category="_b-fgBQUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-guawUBEfKbSORndp3-hA" elementId="org.eclipse.ui.edit.text.toggleShowWhitespaceCharacters" commandName="Show Whitespace Characters" description="Shows whitespace characters in current text editor" category="_b-fgBQUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-gubAUBEfKbSORndp3-hA" elementId="org.eclipse.ui.edit.text.gotoNextEditPosition" commandName="Next Edit Location" description="Next edit location" category="_b-fgCAUBEfKbSORndp3-hA"/>
-  <commands xmi:id="_b-gubQUBEfKbSORndp3-hA" elementId="org.eclipse.ui.file.revert" commandName="Revert" description="Revert to the last saved state" category="_b-fgCgUBEfKbSORndp3-hA"/>
+  <commands xmi:id="_b-gubQUBEfKbSORndp3-hA" elementId="org.eclipse.ui.file.revert" commandName="Revert" description="Revert to the last saved current_state" category="_b-fgCgUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-gubgUBEfKbSORndp3-hA" elementId="org.eclipse.ui.views.showView" commandName="Show View" description="Shows a particular view" category="_b-fgAQUBEfKbSORndp3-hA">
     <parameters xmi:id="_b-gubwUBEfKbSORndp3-hA" elementId="org.eclipse.ui.views.showView.viewId" name="View"/>
     <parameters xmi:id="_b-gucAUBEfKbSORndp3-hA" elementId="org.eclipse.ui.views.showView.secondaryId" name="Secondary Id"/>
@@ -1442,7 +1442,7 @@
   </commands>
   <commands xmi:id="_b-guhgUBEfKbSORndp3-hA" elementId="org.eclipse.ui.file.closePart" commandName="Close Part" description="Close the active workbench part" category="_b-fgDQUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-guhwUBEfKbSORndp3-hA" elementId="org.eclipse.ui.editors.revisions.id.toggle" commandName="Toggle Revision Id Display" description="Toggles the display of the revision id" category="_b-fgBQUBEfKbSORndp3-hA"/>
-  <commands xmi:id="_b-hVMAUBEfKbSORndp3-hA" elementId="org.eclipse.ui.project.cleanAction" commandName="Build Clean" description="Discard old built state" category="_b-fgEgUBEfKbSORndp3-hA"/>
+  <commands xmi:id="_b-hVMAUBEfKbSORndp3-hA" elementId="org.eclipse.ui.project.cleanAction" commandName="Build Clean" description="Discard old built current_state" category="_b-fgEgUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-hVMQUBEfKbSORndp3-hA" elementId="org.eclipse.ui.edit.text.select.multiCaretDown" commandName="Multi caret down" description="Add a new caret/multi selection below the current line, or remove the first caret/multi selection " category="_b-fgBQUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-hVMgUBEfKbSORndp3-hA" elementId="org.eclipse.ui.edit.text.moveLineDown" commandName="Move Lines Down" description="Moves the selected lines down" category="_b-fgBQUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-hVMwUBEfKbSORndp3-hA" elementId="org.eclipse.ui.navigate.back" commandName="Back" description="Navigate back" category="_b-fgCAUBEfKbSORndp3-hA"/>
@@ -1549,7 +1549,7 @@
   <commands xmi:id="_b-hVkgUBEfKbSORndp3-hA" elementId="org.eclipse.debug.ui.command.nextpage" commandName="Next Page of Memory" description="Load next page of memory" category="_b-fgGAUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-hVkwUBEfKbSORndp3-hA" elementId="org.eclipse.debug.ui.command.gotoaddress" commandName="Go to Address" description="Go to Address" category="_b-fgGAUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-hVlAUBEfKbSORndp3-hA" elementId="org.eclipse.remote.ui.command.newConnection" commandName="New Connection" category="_b-fgHwUBEfKbSORndp3-hA"/>
-  <commands xmi:id="_b-hVlQUBEfKbSORndp3-hA" elementId="org.eclipse.ui.window.maximizePart" commandName="Maximize Active View or Editor" description="Toggles maximize/restore state of active view or editor" category="_b-fgDQUBEfKbSORndp3-hA"/>
+  <commands xmi:id="_b-hVlQUBEfKbSORndp3-hA" elementId="org.eclipse.ui.window.maximizePart" commandName="Maximize Active View or Editor" description="Toggles maximize/restore current_state of active view or editor" category="_b-fgDQUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-hVlgUBEfKbSORndp3-hA" elementId="org.eclipse.cdt.ui.menu.updateWithModifiedFiles" commandName="Update Index with Modified Files" category="_b-fgEgUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-h8QAUBEfKbSORndp3-hA" elementId="org.eclipse.ui.window.lockToolBar" commandName="Toggle Lock Toolbars" description="Toggle the Lock on the Toolbars" category="_b-fgDQUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-h8QQUBEfKbSORndp3-hA" elementId="com.st.stm32cube.ide.mcu.debug.swv.core.start_trace" commandName="Start Trace" description="Start Trace" category="_b-fgHwUBEfKbSORndp3-hA"/>
@@ -1577,7 +1577,7 @@
     <parameters xmi:id="_b-h8VwUBEfKbSORndp3-hA" elementId="org.eclipse.ui.perspectives.showPerspective.perspectiveId" name="Parameter"/>
     <parameters xmi:id="_b-h8WAUBEfKbSORndp3-hA" elementId="org.eclipse.ui.perspectives.showPerspective.newWindow" name="In New Window"/>
   </commands>
-  <commands xmi:id="_b-h8WQUBEfKbSORndp3-hA" elementId="org.eclipse.ui.persistWorkbenchState" commandName="Persist workbench state" description="Forces persistence of the current workbench state for potential future recovery " category="_b-fgDQUBEfKbSORndp3-hA"/>
+  <commands xmi:id="_b-h8WQUBEfKbSORndp3-hA" elementId="org.eclipse.ui.persistWorkbenchState" commandName="Persist workbench current_state" description="Forces persistence of the current workbench current_state for potential future recovery " category="_b-fgDQUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-h8WgUBEfKbSORndp3-hA" elementId="org.eclipse.ui.window.openEditorDropDown" commandName="Quick Switch Editor" description="Open the editor drop down list" category="_b-fgDQUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-h8WwUBEfKbSORndp3-hA" elementId="AnsiConsole.command.copy_with_escapes" commandName="Copy Text With ANSI Escapes" description="Copy the console content to clipboard, including the escape sequences" category="_b-fgCQUBEfKbSORndp3-hA"/>
   <commands xmi:id="_b-h8XAUBEfKbSORndp3-hA" elementId="org.eclipse.ui.edit.text.goto.line" commandName="Go to Line" description="Go to a specified line of text" category="_b-fgCAUBEfKbSORndp3-hA"/>

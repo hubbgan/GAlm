@@ -7,9 +7,9 @@
 size_t readButtonGroup(Button_t buttons[], size_t size) {
     uint32_t time = HAL_GetTick();
 
+    size_t pressed_button = 0;
     for (size_t i = 0; i < size; i++) {
         Button_t* button = &buttons[i];
-
         uint8_t pin_state = HAL_GPIO_ReadPin(button->port, button->pin);
 
         uint32_t difference = time - button->last_time;
@@ -17,12 +17,12 @@ size_t readButtonGroup(Button_t buttons[], size_t size) {
             button->last_time = time;
             button->last_state = pin_state;
 
-            if (button->last_state == GPIO_PIN_RESET)
-                return i+1;
+            if (button->last_state == GPIO_PIN_RESET && pressed_button == 0)
+                pressed_button = i+1;
         }
     }
 
-    return 0; // Returns 0 if none of buttons was pressed
+    return pressed_button; // Returns 0 if none of buttons was pressed
 }
 
 void readFootswitchesStates(Footswitch_t footswitch_list[], size_t size) {

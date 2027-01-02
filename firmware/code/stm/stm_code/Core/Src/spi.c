@@ -18,16 +18,16 @@ void receive(uint8_t* buffer, size_t size, SpiDev_t spi) {
 }
 
 void sendPacket() {
-    const size_t size = EFFECTS_COUNT*EFFECT_SIZE_IN_BYTES;
+    const size_t size = EFFECTS_COUNT*EFFECT_SIZE_IN_BYTES; // 8 * 10
     uint8_t packet[size];
 
     for (size_t i = 0; i < EFFECTS_COUNT; i++) {
-        size_t base = i*EFFECT_SIZE_IN_BYTES;
+        size_t base = i * EFFECT_SIZE_IN_BYTES;
 
         packet[base] = effects[i].is_active;
         packet[1+base] = effects[i].uses_expression;
         for (size_t j = 0; j < VALUES_PER_EFFECT; j++) {
-            packet[j+base+2] = effects[i].values[j];
+            packet[j+base+2] = effects[i].values[j].value;
         }
     }
 

@@ -129,23 +129,29 @@ Effect_t effects[EFFECTS_COUNT] = {
             .name="FUZZ",
             .is_active=false,
             .uses_expression=false,
-            .values={0},
+            .values={
+                    { .name="FUZZ" },
+                    },
             .is_shown=false
         },
 
         {
-            .name="HARD_CLIPPING",
+            .name="DISTORTION",
             .is_active=false,
             .uses_expression=false,
-            .values={0},
+            .values={
+                    { .name="DISTORTION" },
+                    },
             .is_shown=false
         },
 
         {
-            .name="SOFT_CLIPPING",
+            .name="OVERDRIVE",
             .is_active=false,
             .uses_expression=false,
-            .values={0},
+            .values={
+                    { .name="DRIVE" },
+                    },
             .is_shown=false
         },
 
@@ -153,15 +159,22 @@ Effect_t effects[EFFECTS_COUNT] = {
             .name="VOLUME",
             .is_active=true,
             .uses_expression=true,
-            .values={170},
-            .is_shown=false
+            .values={
+                    { .name="VOLUME", .value=100 }
+                    },
+            .is_shown=true
         },
 
         {
             .name="CHORUS",
             .is_active=false,
             .uses_expression=false,
-            .values={0},
+            .values={
+                    { .name="FREQ" },
+                    { .name="DEPTH" },
+                    { .name="LEVEL" },
+                    { .name="TONE" },
+                    },
             .is_shown=false
         },
 
@@ -169,7 +182,12 @@ Effect_t effects[EFFECTS_COUNT] = {
             .name="TREMOLO",
             .is_active=false,
             .uses_expression=false,
-            .values={0},
+            .values={
+                    { .name="FREQ" },
+                    { .name="DEPTH" },
+                    { .name="LEVEL" },
+                    { .name="WAVE" },
+                    },
             .is_shown=false
         },
 
@@ -177,7 +195,12 @@ Effect_t effects[EFFECTS_COUNT] = {
             .name="FLANGER",
             .is_active=false,
             .uses_expression=false,
-            .values={0},
+            .values={
+                    { .name="DELAY" },
+                    { .name="DEPTH" },
+                    { .name="FREQ" },
+                    { .name="FEEDBACK" },
+                    },
             .is_shown=false
         },
 
@@ -185,7 +208,9 @@ Effect_t effects[EFFECTS_COUNT] = {
             .name="AUTOWAH",
             .is_active=false,
             .uses_expression=false,
-            .values={0},
+            .values={
+                    { .name="SENSITIVITY" },
+                    },
             .is_shown=false
         }
 };

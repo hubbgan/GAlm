@@ -9,7 +9,7 @@
 #include <stdbool.h>
 
 #define EFFECTS_COUNT 8
-#define VALUES_PER_EFFECT 8
+#define VALUES_PER_EFFECT 6
 
 #define ENCODER_PIN_A GPIO_PIN_12
 #define ENCODER_PORT_A GPIOB
@@ -19,37 +19,37 @@
 
 #define DEBOUNCE_TIME_RATE_MS 25
 #define SENDING_CYCLE_RATE 50
-#define EFFECT_SIZE_IN_BYTES 11
+#define EFFECT_SIZE_IN_BYTES 8
 #define MAX_SHOWN_EFFECTS_COUNT 3
 
 typedef struct {
-    GPIO_TypeDef* port;
-    const char* name;
+    GPIO_TypeDef* const port;
+    const char* const name;
     uint32_t last_time;
-    uint16_t pin;
+    const uint16_t pin;
     uint8_t last_state;
 } Button_t;
 
 typedef struct {
-    GPIO_TypeDef* port;
-    const char* name;
-    uint16_t pin;
+    GPIO_TypeDef* const port;
+    const char* const name;
+    const uint16_t pin;
     uint8_t current_state;
 } Footswitch_t;
 
 typedef struct {
-    GPIO_TypeDef* cs_port;
+    GPIO_TypeDef* const cs_port;
     const char* name;
-    uint16_t cs_pin;
-    SPI_HandleTypeDef* spi_handle;
+    const uint16_t cs_pin;
+    SPI_HandleTypeDef* const spi_handle;
 } SpiDev_t;
 
 typedef struct {
-    GPIO_TypeDef* port_a;
-    uint16_t pin_a;
+    GPIO_TypeDef* const port_a;
+    const uint16_t pin_a;
 
-    GPIO_TypeDef* port_b;
-    uint16_t pin_b;
+    GPIO_TypeDef* const port_b;
+    const uint16_t pin_b;
 
     uint8_t value;
     uint8_t last_a;
@@ -58,11 +58,16 @@ typedef struct {
 extern Encoder_t encoder;
 
 typedef struct {
-    const char* name;
+    const char* const name;
+    uint8_t value;
+} EffectValue_t;
+
+typedef struct {
+    const char* const name;
     uint8_t is_active;
     uint8_t is_shown;
-    uint8_t uses_expression;
-    uint8_t values[VALUES_PER_EFFECT];
+    const uint8_t uses_expression;
+    EffectValue_t values[VALUES_PER_EFFECT];
 } Effect_t;
 
 extern Effect_t effects[EFFECTS_COUNT];

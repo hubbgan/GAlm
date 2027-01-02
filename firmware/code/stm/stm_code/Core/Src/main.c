@@ -33,8 +33,14 @@ int main(void)
   MX_SPI1_Init();
   MX_SPI2_Init();
 
+  ILI9341_Init();
+
   while (1)
   {
+      drawMenu();
+      updateMenu();
+      handleMovement();
+
       readFootswitchesStates(footswitches, FOOTSWITCHES_COUNT);
       updateActiveEffects();
 
